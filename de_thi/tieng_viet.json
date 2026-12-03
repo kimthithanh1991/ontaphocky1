@@ -3,5 +3,262 @@
     "thoiGianPhut": 15,
     "diemMoiCau": 1
   },
-  "deThi": []
+  "deThi": [
+    {
+      "ma": "tieng-viet3-hk1-de1",
+      "ten": "Đề ôn tập số 1",
+      "mon": "Tiếng Việt",
+      "cauHoi": [
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc đoạn văn sau: “Sáng sớm, bà dắt Na ra vườn. Những giọt sương còn đọng trên lá, long lanh như hạt ngọc. Na giúp bà tưới rau, nhổ cỏ. Bà khen Na chăm chỉ. Na cười thật tươi. Em thấy khu vườn hôm nay đẹp hơn mọi ngày.” Na ra vườn cùng ai?",
+          "luaChon": [
+            "Mẹ",
+            "Bà",
+            "Chị"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc lại đoạn văn ở câu 1. Na đã làm gì để giúp bà?",
+          "luaChon": [
+            "Hái hoa, bắt sâu",
+            "Quét sân, nấu cơm",
+            "Tưới rau, nhổ cỏ"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc lại đoạn văn ở câu 1. Những giọt sương được so sánh với gì?",
+          "luaChon": [
+            "Hạt ngọc",
+            "Ngôi sao",
+            "Hạt mưa"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Dòng nào gồm các từ chỉ hoạt động?",
+          "luaChon": [
+            "vườn, lá, rau",
+            "tưới, nhổ, dắt",
+            "xanh, đẹp, tươi"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Điền s hoặc x vào ô trống:",
+          "oTrong": [
+            {
+              "truoc": "",
+              "sau": "ách vở",
+              "dapAn": [
+                "s",
+                "sách"
+              ]
+            },
+            {
+              "truoc": "",
+              "sau": "e đạp",
+              "dapAn": [
+                "x",
+                "xe"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Từ có nghĩa trái ngược với từ “chăm chỉ” là:",
+          "luaChon": [
+            "lười biếng",
+            "siêng năng",
+            "cẩn thận"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Câu “Bạn có thích đọc sách không?” thuộc kiểu câu nào?",
+          "luaChon": [
+            "Câu kể",
+            "Câu cảm",
+            "Câu hỏi"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tìm từ chỉ đặc điểm trong câu: “Bầu trời mùa thu trong xanh.”",
+          "oTrong": [
+            {
+              "truoc": "Từ chỉ đặc điểm là:",
+              "sau": "",
+              "dapAn": [
+                "trong xanh"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Cần điền dấu câu nào vào chỗ chấm? “Trong cặp của em có nhiều đồ dùng … sách, vở, bút và thước.”",
+          "luaChon": [
+            "Dấu phẩy",
+            "Dấu hai chấm",
+            "Dấu chấm hỏi"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Trong câu “Buổi chiều, các bạn nhỏ thả diều trên bãi cỏ.”, bộ phận nào trả lời cho câu hỏi “Ở đâu?”",
+          "luaChon": [
+            "Buổi chiều",
+            "các bạn nhỏ",
+            "trên bãi cỏ"
+          ],
+          "dapAn": "C"
+        }
+      ]
+    },
+    {
+      "ma": "tieng-viet3-hk1-de2",
+      "ten": "Đề ôn tập số 2",
+      "mon": "Tiếng Việt",
+      "cauHoi": [
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc đoạn văn sau: “Hôm nay, lớp Minh có một bạn mới tên là Lan. Giờ ra chơi, Lan ngồi một mình dưới gốc phượng. Minh chạy đến, mỉm cười và rủ bạn chơi nhảy dây. Lúc đầu Lan còn rụt rè, nhưng chỉ một lát sau, tiếng cười của hai bạn đã vang khắp sân trường.” Giờ ra chơi, Lan ngồi ở đâu?",
+          "luaChon": [
+            "Trong lớp học",
+            "Trên ghế đá",
+            "Dưới gốc phượng"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc lại đoạn văn ở câu 1. Minh đã làm gì khi thấy Lan ngồi một mình?",
+          "luaChon": [
+            "Rủ Lan chơi nhảy dây",
+            "Cho Lan mượn sách",
+            "Đi chơi với bạn khác"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đọc lại đoạn văn ở câu 1. Câu chuyện khuyên em điều gì?",
+          "luaChon": [
+            "Chăm chỉ làm bài tập",
+            "Quan tâm, làm quen với bạn mới",
+            "Giữ sân trường sạch đẹp"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Điền ch hoặc tr vào ô trống:",
+          "oTrong": [
+            {
+              "truoc": "cây",
+              "sau": "e",
+              "dapAn": [
+                "tr",
+                "tre"
+              ]
+            },
+            {
+              "truoc": "",
+              "sau": "ăm học",
+              "dapAn": [
+                "ch",
+                "chăm"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Câu nào có hình ảnh so sánh?",
+          "luaChon": [
+            "Mặt trăng tròn như chiếc đĩa.",
+            "Mặt trăng đã lên cao.",
+            "Đêm nay trăng rất sáng."
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tìm từ dùng để so sánh trong câu: “Cánh đồng lúa chín vàng như một tấm thảm lớn.”",
+          "oTrong": [
+            {
+              "truoc": "Từ so sánh là:",
+              "sau": "",
+              "dapAn": [
+                "như"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Từ có nghĩa giống với từ “đất nước” là:",
+          "luaChon": [
+            "làng xóm",
+            "Tổ quốc",
+            "thành phố"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Câu nào là câu cảm?",
+          "luaChon": [
+            "Em đang học bài.",
+            "Mẹ đi đâu đấy ạ?",
+            "Ôi, bông hoa này đẹp quá!"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Dòng nào gồm các từ chỉ sự vật?",
+          "luaChon": [
+            "bàn ghế, cây bàng, cô giáo",
+            "chạy nhảy, ca hát, vẽ tranh",
+            "xinh đẹp, cao lớn, hiền lành"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Viết từ có nghĩa trái ngược với mỗi từ sau:",
+          "oTrong": [
+            {
+              "truoc": "cao –",
+              "sau": "",
+              "dapAn": [
+                "thấp",
+                "lùn"
+              ]
+            },
+            {
+              "truoc": "ngày –",
+              "sau": "",
+              "dapAn": [
+                "đêm",
+                "ban đêm"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
