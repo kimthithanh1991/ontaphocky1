@@ -1,0 +1,267 @@
+{
+  "cauHinh": {
+    "thoiGianPhut": 15,
+    "diemMoiCau": 1
+  },
+  "deThi": [
+    {
+      "ma": "toan3-hk1-de1",
+      "ten": "Đề ôn tập số 1",
+      "mon": "Toán",
+      "cauHoi": [
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Số liền sau của số 20301 là:",
+          "luaChon": [
+            "20302",
+            "20291",
+            "20300"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Cho các số sau: 43501, 45310, 43051, 45130. Dãy số nào được xếp theo thứ tự từ lớn đến bé:",
+          "luaChon": [
+            "43051, 43501, 45130, 45310",
+            "43501, 43051, 45130, 45310",
+            "45310, 45130, 43501, 43051"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Viết số thích hợp vào chỗ chấm:",
+          "oTrong": [
+            {
+              "truoc": "3 dm 5 cm =",
+              "sau": "cm",
+              "dapAn": [
+                "35"
+              ]
+            },
+            {
+              "truoc": "4 cm 7 mm =",
+              "sau": "mm",
+              "dapAn": [
+                "47"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Khung cửa hình vuông có cạnh 15 dm. Chu vi khung cửa đó là:",
+          "luaChon": [
+            "60 dm",
+            "50 dm",
+            "40 dm"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Miếng bìa hình chữ nhật có chiều dài 9 cm, chiều rộng 5 cm. Diện tích miếng bìa đó là:",
+          "luaChon": [
+            "14 cm²",
+            "45 cm²",
+            "28 cm²"
+          ],
+          "dapAn": "B",
+          "hinhAnh": "hinh/hinh_chu_nhat.svg"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tính:",
+          "oTrong": [
+            {
+              "truoc": "245 + 138 =",
+              "sau": "",
+              "dapAn": [
+                "383"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Kết quả của phép tính 36 : 4 là:",
+          "luaChon": [
+            "8",
+            "9",
+            "7"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tính chu vi hình tam giác trong hình:",
+          "oTrong": [
+            {
+              "truoc": "Chu vi =",
+              "sau": "cm",
+              "dapAn": [
+                "21"
+              ]
+            }
+          ],
+          "hinhAnh": "hinh/tam_giac.svg"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Đồng hồ trong hình chỉ mấy giờ?",
+          "luaChon": [
+            "6 giờ 15 phút",
+            "3 giờ 30 phút",
+            "4 giờ 30 phút"
+          ],
+          "dapAn": "B",
+          "hinhAnh": "hinh/dong_ho.svg"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Có 48 quyển vở chia đều cho 6 bạn. Mỗi bạn được mấy quyển vở?",
+          "oTrong": [
+            {
+              "truoc": "Mỗi bạn được",
+              "sau": "quyển",
+              "dapAn": [
+                "8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ma": "toan3-hk1-de2",
+      "ten": "Đề ôn tập số 2",
+      "mon": "Toán",
+      "cauHoi": [
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Số \"năm mươi nghìn bốn trăm linh sáu\" được viết là:",
+          "luaChon": [
+            "50460",
+            "50406",
+            "54006"
+          ],
+          "dapAn": "B"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Số liền trước của số 10000 là:",
+          "luaChon": [
+            "10001",
+            "9990",
+            "9999"
+          ],
+          "dapAn": "C"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Viết số thích hợp vào chỗ chấm:",
+          "oTrong": [
+            {
+              "truoc": "2 m =",
+              "sau": "cm",
+              "dapAn": [
+                "200"
+              ]
+            },
+            {
+              "truoc": "5 cm =",
+              "sau": "mm",
+              "dapAn": [
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tính:",
+          "oTrong": [
+            {
+              "truoc": "132 × 3 =",
+              "sau": "",
+              "dapAn": [
+                "396"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Số lớn nhất trong các số 8765, 8756, 8675 là:",
+          "luaChon": [
+            "8765",
+            "8756",
+            "8675"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tìm số còn thiếu:",
+          "oTrong": [
+            {
+              "truoc": "7 ×",
+              "sau": "= 56",
+              "dapAn": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Chu vi hình chữ nhật trong hình là:",
+          "luaChon": [
+            "14 cm",
+            "45 cm",
+            "28 cm"
+          ],
+          "dapAn": "C",
+          "hinhAnh": "hinh/hinh_chu_nhat.svg"
+        },
+        {
+          "loai": "trac_nghiem",
+          "cauHoi": "Một phần tư của 24 kg là:",
+          "luaChon": [
+            "6 kg",
+            "8 kg",
+            "4 kg"
+          ],
+          "dapAn": "A"
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Tính giá trị biểu thức:",
+          "oTrong": [
+            {
+              "truoc": "15 + 5 × 4 =",
+              "sau": "",
+              "dapAn": [
+                "35"
+              ]
+            }
+          ]
+        },
+        {
+          "loai": "dien_dap_an",
+          "cauHoi": "Mỗi hộp có 6 cái bánh. Hỏi 7 hộp có bao nhiêu cái bánh?",
+          "oTrong": [
+            {
+              "truoc": "Có",
+              "sau": "cái bánh",
+              "dapAn": [
+                "42"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
