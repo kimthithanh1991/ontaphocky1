@@ -7,6 +7,22 @@
 
 Lưu ý: đáp án nằm trong dữ liệu của trang nên học sinh rành máy tính có thể xem được. Phù hợp để ôn tập, không dùng để thi lấy điểm thật.
 
+## Bảng xếp hạng chung bằng Google Sheets
+Dùng khi đưa trang lên GitHub Pages, vì ở đó không chạy được `server.py`. Làm một lần:
+
+1. Mở bảng tính Google Sheets của bạn, chọn **Tiện ích mở rộng > Apps Script**.
+2. Xóa hết mã có sẵn, dán toàn bộ nội dung file `google_sheets/Code.gs` vào, bấm **Lưu**.
+3. Bấm **Triển khai > Tùy chọn triển khai mới**. Ở biểu tượng bánh răng, chọn **Ứng dụng web**.
+4. Đặt **Thực thi bằng tên: Tôi** và **Người có quyền truy cập: Bất kỳ ai**, rồi bấm **Triển khai**.
+5. Google hỏi quyền thì chọn tài khoản của bạn và đồng ý. Nếu hiện cảnh báo ứng dụng chưa xác minh, bấm **Nâng cao** rồi chọn đi tới dự án: đây là mã của chính bạn.
+6. Chép **URL ứng dụng web** (kết thúc bằng `/exec`), dán vào giữa hai dấu nháy ở dòng `const LINK_SHEETS = '';` trong `index.html`.
+
+Khi có điểm đầu tiên, bảng tính tự có thêm trang **Điểm**. Bạn có thể xóa hoặc sửa từng dòng, nhưng đừng đổi tên trang hay thứ tự cột. Không cần chia sẻ bảng tính cho học sinh.
+
+Nếu sửa `Code.gs` về sau: **Triển khai > Quản lý các tùy chọn triển khai > Chỉnh sửa > Phiên bản mới**. Làm vậy thì link giữ nguyên.
+
+Lưu ý: ai có link trang cũng xem được tên và điểm trong bảng xếp hạng, nên để học sinh dùng tên ngắn như "An 3A". Khi đã điền `LINK_SHEETS`, trang luôn lưu vào Google Sheets, kể cả khi chạy bằng `server.py`.
+
 ## File đề của từng môn
 Mỗi môn có một file riêng trong thư mục `de_thi`. Sửa file môn nào chỉ ảnh hưởng môn đó.
 

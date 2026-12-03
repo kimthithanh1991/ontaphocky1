@@ -1,198 +1,776 @@
 <!doctype html>
 <html lang="vi">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Góc Ôn Tập Lớp 3</title>
-<style>
-:root{--c:#15803d;--d:#14532d;--a:#15803d;--bg:#f1f9f2;--t:#1a2e20;--m:#55695c}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--t);font-size:18px}
-header{background:#fff;border-bottom:3px solid #bbe5c6;color:var(--d);padding:14px 20px;font-weight:800;font-size:22px}
-main{max-width:940px;margin:auto;padding:20px 16px 60px}
-.hero{background:linear-gradient(120deg,var(--d),var(--c));color:#fff;border-radius:18px;padding:28px;text-align:center}
-.hero h1{margin:0 0 8px;font-size:34px}
-.card{background:#fff;border:2px solid #d5eadb;border-radius:16px;padding:20px;margin-top:16px;overflow-x:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 22px;margin-top:6px;background:var(--a);color:#fff;cursor:pointer}
-button:hover{background:var(--d)}
-button.phu{background:#e0f3e5;color:var(--d)}button.phu:hover{background:#c8e9d1}
-input[type=text]{font:inherit;padding:10px 12px;border:2px solid #a9d3b5;border-radius:10px;max-width:100%}
-.clock{position:sticky;top:0;z-index:2;background:var(--d);color:#fff;border-radius:0 0 14px 14px;padding:10px 20px;display:flex;justify-content:space-between;font-weight:800}
-.clock.gap{background:#b91c1c}
-.chon{display:block;border:2px solid #d5eadb;border-radius:10px;padding:10px 14px;margin-top:8px;cursor:pointer}
-.chon:has(input:checked){border-color:var(--c);background:#e0f3e5}
-input{accent-color:var(--c)}
-img{max-width:100%;display:block;margin:10px 0}
-.o{margin-top:10px}.o input{width:120px;margin:0 8px;text-align:center}
-.card.dung{border-color:#16a34a}.card.sai{border-color:#dc2626}
-.card.sai .chon:has(input:checked){border-color:#dc2626;background:#fef2f2}.card.sai input{accent-color:#dc2626}
-.mon{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}
-.mon .card{margin:0;background:#fff;color:var(--d);font-size:22px;border:2px solid #d5eadb}.mon .card:hover,.mon .card:focus-visible{background:#e0f3e5;border-color:var(--c)}
-.mon .hinh,.mon small{display:block}.mon .hinh{font-size:44px}.mon small{font-size:16px;font-weight:400;margin-top:4px}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #dcebe0}
-small{color:var(--m)}.hero small{color:#d6f5de}
-</style>
-</head>
-<body>
-<header>📚 Góc Ôn Tập Lớp 3</header>
-<main id="app"></main>
-<script>
-// Danh sách môn. Thêm môn: thêm một dòng ở đây và tạo file de_thi/<id>.json
-const MON = [
-  {id:'toan', ten:'Toán', hinh:'🔢'},
-  {id:'tieng_viet', ten:'Tiếng Việt', hinh:'📖'},
-  {id:'cong_nghe', ten:'Công nghệ', hinh:'🔧'},
-  {id:'tin_hoc', ten:'Tin học', hinh:'💻'},
-  {id:'tieng_anh', ten:'Tiếng Anh', hinh:'🔤'},
-];
-// Đề Toán mẫu, chỉ dùng khi mở trực tiếp index.html (không qua server.py)
-const MAU_TOAN = {"cauHinh": {"thoiGianPhut": 15, "diemMoiCau": 1}, "deThi": [{"ma": "toan3-hk1-de1", "ten": "Đề ôn tập số 1", "mon": "Toán", "cauHoi": [{"loai": "trac_nghiem", "cauHoi": "Số liền sau của số 20301 là:", "luaChon": ["20302", "20291", "20300"], "dapAn": "A"}, {"loai": "trac_nghiem", "cauHoi": "Cho các số sau: 43501, 45310, 43051, 45130. Dãy số nào được xếp theo thứ tự từ lớn đến bé:", "luaChon": ["43051, 43501, 45130, 45310", "43501, 43051, 45130, 45310", "45310, 45130, 43501, 43051"], "dapAn": "C"}, {"loai": "dien_dap_an", "cauHoi": "Viết số thích hợp vào chỗ chấm:", "oTrong": [{"truoc": "3 dm 5 cm =", "sau": "cm", "dapAn": ["35"]}, {"truoc": "4 cm 7 mm =", "sau": "mm", "dapAn": ["47"]}]}, {"loai": "trac_nghiem", "cauHoi": "Khung cửa hình vuông có cạnh 15 dm. Chu vi khung cửa đó là:", "luaChon": ["60 dm", "50 dm", "40 dm"], "dapAn": "A"}, {"loai": "trac_nghiem", "cauHoi": "Miếng bìa hình chữ nhật có chiều dài 9 cm, chiều rộng 5 cm. Diện tích miếng bìa đó là:", "luaChon": ["14 cm²", "45 cm²", "28 cm²"], "dapAn": "B", "hinhAnh": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiNmZmUzYzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYwIiB5PSIxNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkgY208L3RleHQ+PHRleHQgeD0iMjcwIiB5PSIxMDAiPjUgY208L3RleHQ+PC9zdmc+"}, {"loai": "dien_dap_an", "cauHoi": "Tính:", "oTrong": [{"truoc": "245 + 138 =", "sau": "", "dapAn": ["383"]}]}, {"loai": "trac_nghiem", "cauHoi": "Kết quả của phép tính 36 : 4 là:", "luaChon": ["8", "9", "7"], "dapAn": "B"}, {"loai": "dien_dap_an", "cauHoi": "Tính chu vi hình tam giác trong hình:", "oTrong": [{"truoc": "Chu vi =", "sau": "cm", "dapAn": ["21"]}], "hinhAnh": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iMTYwLDI1IDU1LDE2NSAyNjUsMTY1IiBmaWxsPSIjZDlmMmVlIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjgyIiB5PSI5NSI+NiBjbTwvdGV4dD48dGV4dCB4PSIyMjIiIHk9Ijk1Ij43IGNtPC90ZXh0Pjx0ZXh0IHg9IjE2MCIgeT0iMTkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44IGNtPC90ZXh0Pjwvc3ZnPg=="}, {"loai": "trac_nghiem", "cauHoi": "Đồng hồ trong hình chỉ mấy giờ?", "luaChon": ["6 giờ 15 phút", "3 giờ 30 phút", "4 giờ 30 phút"], "dapAn": "B", "hinhAnh": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iMTYwIiB5PSIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI8L3RleHQ+PHRleHQgeD0iMjMyIiB5PSIxMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+PHRleHQgeD0iMTYwIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+PHRleHQgeD0iODgiIHk9IjEwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48bGluZSB4MT0iMTYwIiB5MT0iMTAwIiB4Mj0iMjA4IiB5Mj0iMTEzIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iNyIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDAiIHgyPSIxNjAiIHkyPSIxNzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTAwIiByPSI2Ii8+PC9zdmc+"}, {"loai": "dien_dap_an", "cauHoi": "Có 48 quyển vở chia đều cho 6 bạn. Mỗi bạn được mấy quyển vở?", "oTrong": [{"truoc": "Mỗi bạn được", "sau": "quyển", "dapAn": ["8"]}]}]}, {"ma": "toan3-hk1-de2", "ten": "Đề ôn tập số 2", "mon": "Toán", "cauHoi": [{"loai": "trac_nghiem", "cauHoi": "Số \"năm mươi nghìn bốn trăm linh sáu\" được viết là:", "luaChon": ["50460", "50406", "54006"], "dapAn": "B"}, {"loai": "trac_nghiem", "cauHoi": "Số liền trước của số 10000 là:", "luaChon": ["10001", "9990", "9999"], "dapAn": "C"}, {"loai": "dien_dap_an", "cauHoi": "Viết số thích hợp vào chỗ chấm:", "oTrong": [{"truoc": "2 m =", "sau": "cm", "dapAn": ["200"]}, {"truoc": "5 cm =", "sau": "mm", "dapAn": ["50"]}]}, {"loai": "dien_dap_an", "cauHoi": "Tính:", "oTrong": [{"truoc": "132 × 3 =", "sau": "", "dapAn": ["396"]}]}, {"loai": "trac_nghiem", "cauHoi": "Số lớn nhất trong các số 8765, 8756, 8675 là:", "luaChon": ["8765", "8756", "8675"], "dapAn": "A"}, {"loai": "dien_dap_an", "cauHoi": "Tìm số còn thiếu:", "oTrong": [{"truoc": "7 ×", "sau": "= 56", "dapAn": ["8"]}]}, {"loai": "trac_nghiem", "cauHoi": "Chu vi hình chữ nhật trong hình là:", "luaChon": ["14 cm", "45 cm", "28 cm"], "dapAn": "C", "hinhAnh": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiNmZmUzYzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYwIiB5PSIxNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkgY208L3RleHQ+PHRleHQgeD0iMjcwIiB5PSIxMDAiPjUgY208L3RleHQ+PC9zdmc+"}, {"loai": "trac_nghiem", "cauHoi": "Một phần tư của 24 kg là:", "luaChon": ["6 kg", "8 kg", "4 kg"], "dapAn": "A"}, {"loai": "dien_dap_an", "cauHoi": "Tính giá trị biểu thức:", "oTrong": [{"truoc": "15 + 5 × 4 =", "sau": "", "dapAn": ["35"]}]}, {"loai": "dien_dap_an", "cauHoi": "Mỗi hộp có 6 cái bánh. Hỏi 7 hộp có bao nhiêu cái bánh?", "oTrong": [{"truoc": "Có", "sau": "cái bánh", "dapAn": ["42"]}]}]}]};
-const app = document.getElementById('app');
-const KHO = {};  // id môn -> dữ liệu đề của riêng môn đó
-const LOI = {};  // id môn -> lý do không đọc được file
-let mon = null, DATA = null;  // môn đang chọn và đề của môn đó
-let coMayChu = false, ten = '', hen = null;
-const khoa = de => mon.id+'/'+de.ma;  // xếp hạng tách theo môn, kể cả khi hai môn trùng mã đề
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mmss = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const chuan = s => String(s).normalize('NFC').toLowerCase().replace(/\s+/g,'');
-const sapXep = a => a.sort((x,y) => y.diem-x.diem || x.thoiGianGiay-y.thoiGianGiay);
-function docLocal(){
-  try{
-    const d=JSON.parse(localStorage.getItem('bxh3'))||{bangXepHang:{}};
-    // Điểm lưu từ bản cũ (chỉ có môn Toán) chưa có tên môn trong khóa
-    d.bangXepHang=Object.fromEntries(Object.entries(d.bangXepHang).map(([k,v])=>[k.includes('/')?k:'toan/'+k,v]));
-    return d;
-  }catch(e){return {bangXepHang:{}}}
-}
-let boNho = docLocal();
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Góc Ôn Tập Lớp 3</title>
+    <style>
+      :root {
+        --c: #15803d;
+        --d: #14532d;
+        --a: #15803d;
+        --bg: #f1f9f2;
+        --t: #1a2e20;
+        --m: #55695c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--t);
+        font-size: 18px;
+      }
+      header {
+        background: #fff;
+        border-bottom: 3px solid #bbe5c6;
+        color: var(--d);
+        padding: 14px 20px;
+        font-weight: 800;
+        font-size: 22px;
+      }
+      main {
+        max-width: 940px;
+        margin: auto;
+        padding: 20px 16px 60px;
+      }
+      .hero {
+        background: linear-gradient(120deg, var(--d), var(--c));
+        color: #fff;
+        border-radius: 18px;
+        padding: 28px;
+        text-align: center;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 34px;
+      }
+      .card {
+        background: #fff;
+        border: 2px solid #d5eadb;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 16px;
+        overflow-x: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      button {
+        font: inherit;
+        font-weight: 700;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 22px;
+        margin-top: 6px;
+        background: var(--a);
+        color: #fff;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--d);
+      }
+      button.phu {
+        background: #e0f3e5;
+        color: var(--d);
+      }
+      button.phu:hover {
+        background: #c8e9d1;
+      }
+      input[type="text"] {
+        font: inherit;
+        padding: 10px 12px;
+        border: 2px solid #a9d3b5;
+        border-radius: 10px;
+        max-width: 100%;
+      }
+      .clock {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--d);
+        color: #fff;
+        border-radius: 0 0 14px 14px;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+      }
+      .clock.gap {
+        background: #b91c1c;
+      }
+      .chon {
+        display: block;
+        border: 2px solid #d5eadb;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin-top: 8px;
+        cursor: pointer;
+      }
+      .chon:has(input:checked) {
+        border-color: var(--c);
+        background: #e0f3e5;
+      }
+      input {
+        accent-color: var(--c);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        margin: 10px 0;
+      }
+      .o {
+        margin-top: 10px;
+      }
+      .o input {
+        width: 120px;
+        margin: 0 8px;
+        text-align: center;
+      }
+      .card.dung {
+        border-color: #16a34a;
+      }
+      .card.sai {
+        border-color: #dc2626;
+      }
+      .card.sai .chon:has(input:checked) {
+        border-color: #dc2626;
+        background: #fef2f2;
+      }
+      .card.sai input {
+        accent-color: #dc2626;
+      }
+      .mon {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        margin-top: 16px;
+      }
+      .mon .card {
+        margin: 0;
+        background: #fff;
+        color: var(--d);
+        font-size: 22px;
+        border: 2px solid #d5eadb;
+      }
+      .mon .card:hover,
+      .mon .card:focus-visible {
+        background: #e0f3e5;
+        border-color: var(--c);
+      }
+      .mon .hinh,
+      .mon small {
+        display: block;
+      }
+      .mon .hinh {
+        font-size: 44px;
+      }
+      .mon small {
+        font-size: 16px;
+        font-weight: 400;
+        margin-top: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid #dcebe0;
+      }
+      small {
+        color: var(--m);
+      }
+      .hero small {
+        color: #d6f5de;
+      }
+    </style>
+  </head>
+  <body>
+    <header>📚 Góc Ôn Tập Lớp 3</header>
+    <main id="app"></main>
+    <script>
+      // Link Apps Script (kết thúc bằng /exec) để lưu bảng xếp hạng chung vào Google Sheets. Cách lấy: xem HUONG_DAN.md
+      // Để trống thì lưu qua server.py, hoặc lưu tạm trong trình duyệt nếu không có server.py
+      const LINK_SHEETS =
+        "https://script.google.com/macros/s/AKfycbwhSfqkPtXIrG-CZapj6eJxh5nsYViXoUW9ir9uCgAdYIg95iV-LCithBwhCp7yFvx4/exec";
+      // Danh sách môn. Thêm môn: thêm một dòng ở đây và tạo file de_thi/<id>.json
+      const MON = [
+        { id: "toan", ten: "Toán", hinh: "🔢" },
+        { id: "tieng_viet", ten: "Tiếng Việt", hinh: "📖" },
+        { id: "cong_nghe", ten: "Công nghệ", hinh: "🔧" },
+        { id: "tin_hoc", ten: "Tin học", hinh: "💻" },
+        { id: "tieng_anh", ten: "Tiếng Anh", hinh: "🔤" },
+      ];
+      // Đề Toán mẫu, chỉ dùng khi mở trực tiếp index.html (không qua server.py)
+      const MAU_TOAN = {
+        cauHinh: { thoiGianPhut: 15, diemMoiCau: 1 },
+        deThi: [
+          {
+            ma: "toan3-hk1-de1",
+            ten: "Đề ôn tập số 1",
+            mon: "Toán",
+            cauHoi: [
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Số liền sau của số 20301 là:",
+                luaChon: ["20302", "20291", "20300"],
+                dapAn: "A",
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi:
+                  "Cho các số sau: 43501, 45310, 43051, 45130. Dãy số nào được xếp theo thứ tự từ lớn đến bé:",
+                luaChon: [
+                  "43051, 43501, 45130, 45310",
+                  "43501, 43051, 45130, 45310",
+                  "45310, 45130, 43501, 43051",
+                ],
+                dapAn: "C",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Viết số thích hợp vào chỗ chấm:",
+                oTrong: [
+                  { truoc: "3 dm 5 cm =", sau: "cm", dapAn: ["35"] },
+                  { truoc: "4 cm 7 mm =", sau: "mm", dapAn: ["47"] },
+                ],
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi:
+                  "Khung cửa hình vuông có cạnh 15 dm. Chu vi khung cửa đó là:",
+                luaChon: ["60 dm", "50 dm", "40 dm"],
+                dapAn: "A",
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi:
+                  "Miếng bìa hình chữ nhật có chiều dài 9 cm, chiều rộng 5 cm. Diện tích miếng bìa đó là:",
+                luaChon: ["14 cm²", "45 cm²", "28 cm²"],
+                dapAn: "B",
+                hinhAnh:
+                  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiNmZmUzYzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYwIiB5PSIxNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkgY208L3RleHQ+PHRleHQgeD0iMjcwIiB5PSIxMDAiPjUgY208L3RleHQ+PC9zdmc+",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Tính:",
+                oTrong: [{ truoc: "245 + 138 =", sau: "", dapAn: ["383"] }],
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Kết quả của phép tính 36 : 4 là:",
+                luaChon: ["8", "9", "7"],
+                dapAn: "B",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Tính chu vi hình tam giác trong hình:",
+                oTrong: [{ truoc: "Chu vi =", sau: "cm", dapAn: ["21"] }],
+                hinhAnh:
+                  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxwb2x5Z29uIHBvaW50cz0iMTYwLDI1IDU1LDE2NSAyNjUsMTY1IiBmaWxsPSIjZDlmMmVlIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjgyIiB5PSI5NSI+NiBjbTwvdGV4dD48dGV4dCB4PSIyMjIiIHk9Ijk1Ij43IGNtPC90ZXh0Pjx0ZXh0IHg9IjE2MCIgeT0iMTkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44IGNtPC90ZXh0Pjwvc3ZnPg==",
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Đồng hồ trong hình chỉ mấy giờ?",
+                luaChon: ["6 giờ 15 phút", "3 giờ 30 phút", "4 giờ 30 phút"],
+                dapAn: "B",
+                hinhAnh:
+                  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEwMCIgcj0iOTAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iMTYwIiB5PSIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI8L3RleHQ+PHRleHQgeD0iMjMyIiB5PSIxMDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+PHRleHQgeD0iMTYwIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+PHRleHQgeD0iODgiIHk9IjEwNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTwvdGV4dD48bGluZSB4MT0iMTYwIiB5MT0iMTAwIiB4Mj0iMjA4IiB5Mj0iMTEzIiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iNyIvPjxsaW5lIHgxPSIxNjAiIHkxPSIxMDAiIHgyPSIxNjAiIHkyPSIxNzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMTAwIiByPSI2Ii8+PC9zdmc+",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi:
+                  "Có 48 quyển vở chia đều cho 6 bạn. Mỗi bạn được mấy quyển vở?",
+                oTrong: [{ truoc: "Mỗi bạn được", sau: "quyển", dapAn: ["8"] }],
+              },
+            ],
+          },
+          {
+            ma: "toan3-hk1-de2",
+            ten: "Đề ôn tập số 2",
+            mon: "Toán",
+            cauHoi: [
+              {
+                loai: "trac_nghiem",
+                cauHoi: 'Số "năm mươi nghìn bốn trăm linh sáu" được viết là:',
+                luaChon: ["50460", "50406", "54006"],
+                dapAn: "B",
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Số liền trước của số 10000 là:",
+                luaChon: ["10001", "9990", "9999"],
+                dapAn: "C",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Viết số thích hợp vào chỗ chấm:",
+                oTrong: [
+                  { truoc: "2 m =", sau: "cm", dapAn: ["200"] },
+                  { truoc: "5 cm =", sau: "mm", dapAn: ["50"] },
+                ],
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Tính:",
+                oTrong: [{ truoc: "132 × 3 =", sau: "", dapAn: ["396"] }],
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Số lớn nhất trong các số 8765, 8756, 8675 là:",
+                luaChon: ["8765", "8756", "8675"],
+                dapAn: "A",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Tìm số còn thiếu:",
+                oTrong: [{ truoc: "7 ×", sau: "= 56", dapAn: ["8"] }],
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Chu vi hình chữ nhật trong hình là:",
+                luaChon: ["14 cm", "45 cm", "28 cm"],
+                dapAn: "C",
+                hinhAnh:
+                  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMzIwIDIwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjYwIiB5PSI0MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiNmZmUzYzIiIHN0cm9rZT0iI2Q5NjYwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYwIiB5PSIxNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkgY208L3RleHQ+PHRleHQgeD0iMjcwIiB5PSIxMDAiPjUgY208L3RleHQ+PC9zdmc+",
+              },
+              {
+                loai: "trac_nghiem",
+                cauHoi: "Một phần tư của 24 kg là:",
+                luaChon: ["6 kg", "8 kg", "4 kg"],
+                dapAn: "A",
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi: "Tính giá trị biểu thức:",
+                oTrong: [{ truoc: "15 + 5 × 4 =", sau: "", dapAn: ["35"] }],
+              },
+              {
+                loai: "dien_dap_an",
+                cauHoi:
+                  "Mỗi hộp có 6 cái bánh. Hỏi 7 hộp có bao nhiêu cái bánh?",
+                oTrong: [{ truoc: "Có", sau: "cái bánh", dapAn: ["42"] }],
+              },
+            ],
+          },
+        ],
+      };
+      const app = document.getElementById("app");
+      const KHO = {}; // id môn -> dữ liệu đề của riêng môn đó
+      const LOI = {}; // id môn -> lý do không đọc được file
+      let mon = null,
+        DATA = null; // môn đang chọn và đề của môn đó
+      let coMayChu = false,
+        ten = "",
+        hen = null;
+      const khoa = (de) => mon.id + "/" + de.ma; // xếp hạng tách theo môn, kể cả khi hai môn trùng mã đề
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const mmss = (s) =>
+        String(Math.floor(s / 60)).padStart(2, "0") +
+        ":" +
+        String(s % 60).padStart(2, "0");
+      const chuan = (s) =>
+        String(s).normalize("NFC").toLowerCase().replace(/\s+/g, "");
+      const sapXep = (a) =>
+        a.sort((x, y) => y.diem - x.diem || x.thoiGianGiay - y.thoiGianGiay);
+      function docLocal() {
+        try {
+          const d = JSON.parse(localStorage.getItem("bxh3")) || {
+            bangXepHang: {},
+          };
+          // Điểm lưu từ bản cũ (chỉ có môn Toán) chưa có tên môn trong khóa
+          d.bangXepHang = Object.fromEntries(
+            Object.entries(d.bangXepHang).map(([k, v]) => [
+              k.includes("/") ? k : "toan/" + k,
+              v,
+            ]),
+          );
+          return d;
+        } catch (e) {
+          return { bangXepHang: {} };
+        }
+      }
+      let boNho = docLocal();
 
-async function docBXH(){
-  if(coMayChu){ try{const r=await fetch('api/bang-xep-hang',{cache:'no-store'}); if(r.ok) return await r.json()}catch(e){} }
-  return boNho;
-}
-async function luu(kq){
-  if(coMayChu){ try{const r=await fetch('api/ket-qua',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(kq)}); if(r.ok) return true}catch(e){} }
-  const {maDe,...dong}=kq;
-  const ds=boNho.bangXepHang[maDe]||(boNho.bangXepHang[maDe]=[]);
-  ds.push(dong); sapXep(ds);
-  try{localStorage.setItem('bxh3',JSON.stringify(boNho))}catch(e){}
-  return false;
-}
+      async function goiSheets(url, tuyChon) {
+        const r = await fetch(url, {
+          ...tuyChon,
+          cache: "no-store",
+          signal: AbortSignal.timeout(30000),
+        });
+        return r.json();
+      }
+      async function docBXH(maDe) {
+        if (LINK_SHEETS) {
+          const d = await goiSheets(
+            LINK_SHEETS + "?maDe=" + encodeURIComponent(maDe),
+          );
+          if (!d.bangXepHang) throw new Error("Không đọc được bảng xếp hạng");
+          return d;
+        }
+        if (coMayChu) {
+          try {
+            const r = await fetch("api/bang-xep-hang", { cache: "no-store" });
+            if (r.ok) return await r.json();
+          } catch (e) {}
+        }
+        return boNho;
+      }
+      // Trả về nơi đã lưu: 'chung' (Sheets hoặc server.py), 'may' (trình duyệt này), 'loi' (chưa gửi được lên Sheets)
+      async function luu(kq) {
+        if (LINK_SHEETS) {
+          // Gửi dạng chữ thường (không đặt Content-Type JSON) vì Apps Script không trả lời yêu cầu CORS preflight
+          try {
+            return (
+              await goiSheets(LINK_SHEETS, {
+                method: "POST",
+                body: JSON.stringify(kq),
+              })
+            ).ok
+              ? "chung"
+              : "loi";
+          } catch (e) {
+            return "loi";
+          }
+        }
+        if (coMayChu) {
+          try {
+            const r = await fetch("api/ket-qua", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(kq),
+            });
+            if (r.ok) return "chung";
+          } catch (e) {}
+        }
+        const { maDe, ten, diem, thoiGianGiay, ngay } = kq;
+        const ds = boNho.bangXepHang[maDe] || (boNho.bangXepHang[maDe] = []);
+        ds.push({ ten, diem, thoiGianGiay, ngay });
+        sapXep(ds);
+        try {
+          localStorage.setItem("bxh3", JSON.stringify(boNho));
+        } catch (e) {}
+        return "may";
+      }
 
-const hopLe = d => d?.cauHinh?.thoiGianPhut>0 && d.cauHinh.diemMoiCau>0 && Array.isArray(d.deThi) && d.deThi.every(x=>x.ma&&x.ten&&x.cauHoi?.length&&x.cauHoi.every(q=>
-  q.loai==='trac_nghiem'?q.luaChon?.length&&q.dapAn:q.loai==='dien_dap_an'&&q.oTrong?.every(b=>Array.isArray(b.dapAn))));
+      const hopLe = (d) =>
+        d?.cauHinh?.thoiGianPhut > 0 &&
+        d.cauHinh.diemMoiCau > 0 &&
+        Array.isArray(d.deThi) &&
+        d.deThi.every(
+          (x) =>
+            x.ma &&
+            x.ten &&
+            x.cauHoi?.length &&
+            x.cauHoi.every((q) =>
+              q.loai === "trac_nghiem"
+                ? q.luaChon?.length && q.dapAn
+                : q.loai === "dien_dap_an" &&
+                  q.oTrong?.every((b) => Array.isArray(b.dapAn)),
+            ),
+        );
 
-function trangChu(){
-  clearInterval(hen); window.onbeforeunload=null; mon=DATA=null;
-  app.innerHTML = `<div class="hero"><h1>Ôn tập học kỳ 1</h1><div>Em hãy chọn môn để làm bài thi thử</div></div>
-  <div class="grid mon">${MON.map(m=>{const n=KHO[m.id]?.deThi.length;
-    return `<button class="card" data-mon="${m.id}"><span class="hinh">${m.hinh}</span>${esc(m.ten)}<small>${LOI[m.id]?'⚠ Chưa đọc được đề':n?n+' đề':'Chưa có đề'}</small></button>`}).join('')}</div>`;
-  app.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{trangMon(MON.find(m=>m.id===b.dataset.mon));scrollTo(0,0)});
-}
+      function trangChu() {
+        clearInterval(hen);
+        window.onbeforeunload = null;
+        mon = DATA = null;
+        app.innerHTML = `<div class="hero"><h1>Ôn tập học kỳ 1</h1><div>Em hãy chọn môn để làm bài thi thử</div></div>
+  <div class="grid mon">${MON.map((m) => {
+    const n = KHO[m.id]?.deThi.length;
+    return `<button class="card" data-mon="${m.id}"><span class="hinh">${m.hinh}</span>${esc(m.ten)}<small>${LOI[m.id] ? "⚠ Chưa đọc được đề" : n ? n + " đề" : "Chưa có đề"}</small></button>`;
+  }).join("")}</div>`;
+        app.querySelectorAll("[data-mon]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              trangMon(MON.find((m) => m.id === b.dataset.mon));
+              scrollTo(0, 0);
+            }),
+        );
+      }
 
-function trangMon(m){
-  clearInterval(hen); window.onbeforeunload=null; mon=m; DATA=KHO[m.id];
-  const coDe=DATA?.deThi.length;
-  app.innerHTML = `<p><button class="phu" id="doi">← Chọn môn khác</button></p>
-  <div class="hero"><h1>${m.hinh} ${esc(m.ten)}</h1><div>${coDe?`${DATA.deThi.length} đề · ${DATA.cauHinh.thoiGianPhut} phút mỗi đề`:'Ôn tập học kỳ 1'}</div></div>
-  ${coDe?`<div class="card"><label>Họ và tên của em: <input type="text" id="ten" maxlength="40" value="${esc(ten)}" placeholder="Ví dụ: Nguyễn An - 3A"></label></div>
-  <div class="grid">${DATA.deThi.map((d,i)=>`<div class="card"><h2>${esc(d.ten)}</h2><p><small>${d.cauHoi.length} câu</small></p>
-   <button data-lam="${i}">▶ Bắt đầu làm bài</button> <button class="phu" data-xh="${i}">🏆 Xếp hạng</button></div>`).join('')}</div>`
-  :`<div class="card">${LOI[m.id]?'⚠ '+esc(LOI[m.id]):'Môn này chưa có đề. Em hãy chọn môn khác nhé!'}</div>`}
+      function trangMon(m) {
+        clearInterval(hen);
+        window.onbeforeunload = null;
+        mon = m;
+        DATA = KHO[m.id];
+        const coDe = DATA?.deThi.length;
+        app.innerHTML = `<p><button class="phu" id="doi">← Chọn môn khác</button></p>
+  <div class="hero"><h1>${m.hinh} ${esc(m.ten)}</h1><div>${coDe ? `${DATA.deThi.length} đề · ${DATA.cauHinh.thoiGianPhut} phút mỗi đề` : "Ôn tập học kỳ 1"}</div></div>
+  ${
+    coDe
+      ? `<div class="card"><label>Họ và tên của em: <input type="text" id="ten" maxlength="40" value="${esc(ten)}" placeholder="Ví dụ: Nguyễn An - 3A"></label></div>
+  <div class="grid">${DATA.deThi
+    .map(
+      (
+        d,
+        i,
+      ) => `<div class="card"><h2>${esc(d.ten)}</h2><p><small>${d.cauHoi.length} câu</small></p>
+   <button data-lam="${i}">▶ Bắt đầu làm bài</button> <button class="phu" data-xh="${i}">🏆 Xếp hạng</button></div>`,
+    )
+    .join("")}</div>`
+      : `<div class="card">${LOI[m.id] ? "⚠ " + esc(LOI[m.id]) : "Môn này chưa có đề. Em hãy chọn môn khác nhé!"}</div>`
+  }
   <div id="xh"></div>
   <p><label><small>Giáo viên nạp file đề khác cho môn ${esc(m.ten)} (.json): </small><input type="file" id="nap" accept=".json"></label></p>`;
-  document.getElementById('doi').onclick=()=>{trangChu();scrollTo(0,0)};
-  const o=document.getElementById('ten'); if(o) o.oninput=()=>ten=o.value;
-  app.querySelectorAll('[data-lam]').forEach(b=>b.onclick=()=>{
-    ten=o.value.trim(); if(!ten){alert('Em hãy nhập họ tên trước nhé!');o.focus();return}
-    lamBai(DATA.deThi[b.dataset.lam]);
-  });
-  app.querySelectorAll('[data-xh]').forEach(b=>b.onclick=()=>hienBXH(DATA.deThi[b.dataset.xh],document.getElementById('xh')));
-  document.getElementById('nap').onchange=async e=>{
-    try{
-      const d=JSON.parse(await e.target.files[0].text());
-      if(!hopLe(d)||!d.deThi.length) throw 0;
-      KHO[m.id]=d; delete LOI[m.id]; trangMon(m);
-    }catch(x){alert('File đề chưa đúng cấu trúc. Hãy so với file mẫu de_thi/toan.json.')}
-  };
-}
+        document.getElementById("doi").onclick = () => {
+          trangChu();
+          scrollTo(0, 0);
+        };
+        const o = document.getElementById("ten");
+        if (o) o.oninput = () => (ten = o.value);
+        app.querySelectorAll("[data-lam]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              ten = o.value.trim();
+              if (!ten) {
+                alert("Em hãy nhập họ tên trước nhé!");
+                o.focus();
+                return;
+              }
+              lamBai(DATA.deThi[b.dataset.lam]);
+            }),
+        );
+        app
+          .querySelectorAll("[data-xh]")
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                hienBXH(
+                  DATA.deThi[b.dataset.xh],
+                  document.getElementById("xh"),
+                )),
+          );
+        document.getElementById("nap").onchange = async (e) => {
+          try {
+            const d = JSON.parse(await e.target.files[0].text());
+            if (!hopLe(d) || !d.deThi.length) throw 0;
+            KHO[m.id] = d;
+            delete LOI[m.id];
+            trangMon(m);
+          } catch (x) {
+            alert(
+              "File đề chưa đúng cấu trúc. Hãy so với file mẫu de_thi/toan.json.",
+            );
+          }
+        };
+      }
 
-async function hienBXH(de,noi){
-  const ds=sapXep([...((await docBXH()).bangXepHang[khoa(de)]||[])]);
-  noi.innerHTML=`<div class="card"><h2>🏆 Bảng xếp hạng: ${esc(mon.ten)} - ${esc(de.ten)}</h2>${ds.length?`<table><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Thời gian</th></tr>${ds.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.ten)}</td><td>${Number(r.diem)}</td><td>${mmss(Number(r.thoiGianGiay))}</td></tr>`).join('')}</table>`:'<p>Chưa có kết quả.</p>'}
-  <p><button class="phu" id="tai">⬇ Tải file bảng xếp hạng (JSON)</button></p>
-  <small>${coMayChu?'Điểm được ghi vào file bang_xep_hang.json.':'Điểm đang lưu tạm trong trình duyệt này.'}</small></div>`;
-  noi.querySelector('#tai').onclick=async()=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(await docBXH(),null,2)],{type:'application/json'}));
-    a.download='bang_xep_hang.json'; a.click();
-  };
-}
+      async function hienBXH(de, noi) {
+        const maDe = khoa(de),
+          tieuDe = `<h2>🏆 Bảng xếp hạng: ${esc(mon.ten)} - ${esc(de.ten)}</h2>`;
+        const lan = (noi.lan = {}); // bấm xem đề khác khi đề trước chưa tải xong thì bỏ kết quả cũ
+        noi.innerHTML = `<div class="card">${tieuDe}<p>Đang tải…</p></div>`;
+        let ds;
+        try {
+          ds = sapXep([...((await docBXH(maDe)).bangXepHang[maDe] || [])]);
+        } catch (e) {}
+        if (noi.lan !== lan) return;
+        if (!ds) {
+          noi.innerHTML = `<div class="card">${tieuDe}<p>⚠ Chưa tải được bảng xếp hạng. Em kiểm tra mạng rồi thử lại nhé!</p><button class="phu" id="lai">Thử lại</button></div>`;
+          noi.querySelector("#lai").onclick = () => hienBXH(de, noi);
+          return;
+        }
+        noi.innerHTML = `<div class="card">${tieuDe}${ds.length ? `<table><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Thời gian</th></tr>${ds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.ten)}</td><td>${Number(r.diem)}</td><td>${mmss(Number(r.thoiGianGiay))}</td></tr>`).join("")}</table>` : "<p>Chưa có kết quả.</p>"}
+  ${
+    LINK_SHEETS
+      ? ""
+      : `<p><button class="phu" id="tai">⬇ Tải file bảng xếp hạng (JSON)</button></p>
+  <small>${coMayChu ? "Điểm được ghi vào file bang_xep_hang.json." : "Điểm đang lưu tạm trong trình duyệt này."}</small>`
+  }</div>`;
+        if (!LINK_SHEETS)
+          noi.querySelector("#tai").onclick = async () => {
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(
+              new Blob([JSON.stringify(await docBXH(maDe), null, 2)], {
+                type: "application/json",
+              }),
+            );
+            a.download = "bang_xep_hang.json";
+            a.click();
+          };
+      }
 
-function lamBai(de){
-  const tong=DATA.cauHinh.thoiGianPhut*60, batDau=Date.now(); let daNop=false;
-  app.innerHTML=`<div class="clock" id="dh"><span>${esc(ten)}</span><span id="gio"></span></div><h2>${esc(mon.ten)} - ${esc(de.ten)}</h2><form id="f">
-  ${de.cauHoi.map((q,i)=>`<div class="card" id="c${i}"><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${q.hinhAnh?`<img src="${esc(q.hinhAnh)}" alt="Hình câu ${i+1}">`:''}
-  ${q.loai==='trac_nghiem'
-    ? q.luaChon.map((l,j)=>{const k='ABCD'[j];return `<label class="chon"><input type="radio" name="q${i}" value="${k}"> ${k}. ${esc(l)}</label>`}).join('')
-    : q.oTrong.map((b,j)=>`<div class="o">${esc(b.truoc)}<input type="text" name="q${i}_${j}" autocomplete="off" aria-label="Câu ${i+1}, ô ${j+1}">${esc(b.sau)}</div>`).join('')}
-  <div class="kq"></div></div>`).join('')}
+      function lamBai(de) {
+        const tong = DATA.cauHinh.thoiGianPhut * 60,
+          batDau = Date.now();
+        let daNop = false;
+        app.innerHTML = `<div class="clock" id="dh"><span>${esc(ten)}</span><span id="gio"></span></div><h2>${esc(mon.ten)} - ${esc(de.ten)}</h2><form id="f">
+  ${de.cauHoi
+    .map(
+      (
+        q,
+        i,
+      ) => `<div class="card" id="c${i}"><b>Câu ${i + 1}.</b> ${esc(q.cauHoi)}${q.hinhAnh ? `<img src="${esc(q.hinhAnh)}" alt="Hình câu ${i + 1}">` : ""}
+  ${
+    q.loai === "trac_nghiem"
+      ? q.luaChon
+          .map((l, j) => {
+            const k = "ABCD"[j];
+            return `<label class="chon"><input type="radio" name="q${i}" value="${k}"> ${k}. ${esc(l)}</label>`;
+          })
+          .join("")
+      : q.oTrong
+          .map(
+            (b, j) =>
+              `<div class="o">${esc(b.truoc)}<input type="text" name="q${i}_${j}" autocomplete="off" aria-label="Câu ${i + 1}, ô ${j + 1}">${esc(b.sau)}</div>`,
+          )
+          .join("")
+  }
+  <div class="kq"></div></div>`,
+    )
+    .join("")}
   <p><button id="nop">✔ Nộp bài</button></p></form><div id="sau"></div>`;
-  const f=document.getElementById('f');
-  f.onsubmit=e=>{e.preventDefault(); if(confirm('Em chắc chắn muốn nộp bài?')) nop()};
-  f.onkeydown=e=>{if(e.key==='Enter'&&e.target.type==='text')e.preventDefault()};
-  window.onbeforeunload=e=>{e.preventDefault();e.returnValue=''};
-  function tick(){
-    const con=Math.max(0,tong-Math.floor((Date.now()-batDau)/1000));
-    document.getElementById('gio').textContent='⏱ '+mmss(con);
-    document.getElementById('dh').classList.toggle('gap',con<=60);
-    if(con===0) nop();
-  }
-  async function nop(){
-    if(daNop) return; daNop=true; clearInterval(hen); window.onbeforeunload=null;
-    const giay=Math.min(tong,Math.floor((Date.now()-batDau)/1000)); let dung=0;
-    de.cauHoi.forEach((q,i)=>{
-      let ok,dapAn;
-      if(q.loai==='trac_nghiem'){ ok=f.elements['q'+i].value===q.dapAn; dapAn=q.dapAn }
-      else{ ok=q.oTrong.every((b,j)=>b.dapAn.map(chuan).includes(chuan(f.elements[`q${i}_${j}`].value))); dapAn=q.oTrong.map(b=>`${b.truoc} ${b.dapAn[0]} ${b.sau}`).join('; ') }
-      if(ok) dung++;
-      const c=document.getElementById('c'+i); c.classList.add(ok?'dung':'sai');
-      c.querySelector('.kq').innerHTML=`<p>${ok?'✅ Đúng':'❌ Chưa đúng. Đáp án: <b>'+esc(dapAn)+'</b>'}</p>`;
-    });
-    [...f.elements].forEach(x=>x.disabled=true);
-    const diem=dung*DATA.cauHinh.diemMoiCau;
-    document.getElementById('gio').textContent='Đã nộp bài';
-    const sau=document.getElementById('sau');
-    sau.innerHTML=`<div class="hero"><h1>${esc(ten)}: ${diem}/${de.cauHoi.length*DATA.cauHinh.diemMoiCau} điểm</h1>
+        const f = document.getElementById("f");
+        f.onsubmit = (e) => {
+          e.preventDefault();
+          if (confirm("Em chắc chắn muốn nộp bài?")) nop();
+        };
+        f.onkeydown = (e) => {
+          if (e.key === "Enter" && e.target.type === "text") e.preventDefault();
+        };
+        window.onbeforeunload = (e) => {
+          e.preventDefault();
+          e.returnValue = "";
+        };
+        function tick() {
+          const con = Math.max(
+            0,
+            tong - Math.floor((Date.now() - batDau) / 1000),
+          );
+          document.getElementById("gio").textContent = "⏱ " + mmss(con);
+          document.getElementById("dh").classList.toggle("gap", con <= 60);
+          if (con === 0) nop();
+        }
+        async function nop() {
+          if (daNop) return;
+          daNop = true;
+          clearInterval(hen);
+          window.onbeforeunload = null;
+          const giay = Math.min(tong, Math.floor((Date.now() - batDau) / 1000));
+          let dung = 0;
+          de.cauHoi.forEach((q, i) => {
+            let ok, dapAn;
+            if (q.loai === "trac_nghiem") {
+              ok = f.elements["q" + i].value === q.dapAn;
+              dapAn = q.dapAn;
+            } else {
+              ok = q.oTrong.every((b, j) =>
+                b.dapAn
+                  .map(chuan)
+                  .includes(chuan(f.elements[`q${i}_${j}`].value)),
+              );
+              dapAn = q.oTrong
+                .map((b) => `${b.truoc} ${b.dapAn[0]} ${b.sau}`)
+                .join("; ");
+            }
+            if (ok) dung++;
+            const c = document.getElementById("c" + i);
+            c.classList.add(ok ? "dung" : "sai");
+            c.querySelector(".kq").innerHTML =
+              `<p>${ok ? "✅ Đúng" : "❌ Chưa đúng. Đáp án: <b>" + esc(dapAn) + "</b>"}</p>`;
+          });
+          [...f.elements].forEach((x) => (x.disabled = true));
+          const diem = dung * DATA.cauHinh.diemMoiCau;
+          document.getElementById("gio").textContent = "Đã nộp bài";
+          const sau = document.getElementById("sau");
+          sau.innerHTML = `<div class="hero"><h1>${esc(ten)}: ${diem}/${de.cauHoi.length * DATA.cauHinh.diemMoiCau} điểm</h1>
     <div>Đúng ${dung}/${de.cauHoi.length} câu · Thời gian ${mmss(giay)}</div><small id="tt">Đang lưu điểm…</small></div><div id="bx"></div><p><button id="ve">Làm đề ${esc(mon.ten)} khác</button> <button class="phu" id="doi">Chọn môn khác</button></p>`;
-    sau.querySelector('#ve').onclick=()=>{trangMon(mon);scrollTo(0,0)};
-    sau.querySelector('#doi').onclick=()=>{trangChu();scrollTo(0,0)};
-    sau.scrollIntoView();
-    const vaoFile=await luu({maDe:khoa(de),ten,diem,thoiGianGiay:giay,ngay:new Date().toISOString()});
-    sau.querySelector('#tt').textContent=vaoFile?'Đã lưu vào bảng xếp hạng.':'Đã lưu tạm trên máy này.';
-    if(sau.isConnected) hienBXH(de,sau.querySelector('#bx'));
-  }
-  hen=setInterval(tick,500); tick(); scrollTo(0,0);
-}
+          sau.querySelector("#ve").onclick = () => {
+            trangMon(mon);
+            scrollTo(0, 0);
+          };
+          sau.querySelector("#doi").onclick = () => {
+            trangChu();
+            scrollTo(0, 0);
+          };
+          sau.scrollIntoView();
+          const kq = {
+            maDe: khoa(de),
+            mon: mon.ten,
+            de: de.ten,
+            ten,
+            diem,
+            thoiGianGiay: giay,
+            ngay: new Date().toISOString(),
+            luot: Date.now().toString(36) + Math.random().toString(36).slice(2),
+          }; // mã lượt nộp, để gửi lại không bị ghi trùng
+          const tt = sau.querySelector("#tt"),
+            bx = sau.querySelector("#bx");
+          (async function gui() {
+            tt.textContent = "Đang lưu điểm…";
+            const noiLuu = await luu(kq);
+            if (!sau.isConnected) return;
+            if (noiLuu === "loi") {
+              tt.innerHTML =
+                '⚠ Chưa gửi được điểm. Em đừng đóng trang, kiểm tra mạng rồi bấm gửi lại nhé!<br><button class="phu">Gửi lại điểm</button>';
+              tt.querySelector("button").onclick = gui;
+              return;
+            }
+            tt.textContent =
+              noiLuu === "chung"
+                ? "Đã lưu vào bảng xếp hạng."
+                : "Đã lưu tạm trên máy này.";
+            hienBXH(de, bx);
+          })();
+        }
+        hen = setInterval(tick, 500);
+        tick();
+        scrollTo(0, 0);
+      }
 
-(async()=>{
-  if(location.protocol.startsWith('http')){
-    try{const r=await fetch('api/bang-xep-hang',{cache:'no-store'}); coMayChu=r.ok && !!(await r.json()).bangXepHang}catch(e){}
-    await Promise.all(MON.map(async m=>{
-      const file=`de_thi/${m.id}.json`;
-      try{
-        const r=await fetch(file,{cache:'no-store'});
-        if(!r.ok){LOI[m.id]=`Không tìm thấy file ${file}.`;return}
-        const d=await r.json();
-        if(hopLe(d)) KHO[m.id]=d; else LOI[m.id]=`File ${file} chưa đúng cấu trúc. Hãy so với de_thi/toan.json.`;
-      }catch(e){LOI[m.id]=`File ${file} bị lỗi, có thể thiếu dấu phẩy hoặc dấu ngoặc.`}
-    }));
-  }else{
-    KHO.toan=MAU_TOAN;
-    MON.forEach(m=>{if(!KHO[m.id]) LOI[m.id]='Đang mở trực tiếp index.html nên trang không đọc được file đề. Hãy chạy server.py, hoặc nạp file đề bên dưới.'});
-  }
-  trangChu();
-})();
-</script>
-</body>
+      (async () => {
+        if (location.protocol.startsWith("http")) {
+          if (!LINK_SHEETS)
+            try {
+              const r = await fetch("api/bang-xep-hang", { cache: "no-store" });
+              coMayChu = r.ok && !!(await r.json()).bangXepHang;
+            } catch (e) {}
+          await Promise.all(
+            MON.map(async (m) => {
+              const file = `de_thi/${m.id}.json`;
+              try {
+                const r = await fetch(file, { cache: "no-store" });
+                if (!r.ok) {
+                  LOI[m.id] = `Không tìm thấy file ${file}.`;
+                  return;
+                }
+                const d = await r.json();
+                if (hopLe(d)) KHO[m.id] = d;
+                else
+                  LOI[m.id] =
+                    `File ${file} chưa đúng cấu trúc. Hãy so với de_thi/toan.json.`;
+              } catch (e) {
+                LOI[m.id] =
+                  `File ${file} bị lỗi, có thể thiếu dấu phẩy hoặc dấu ngoặc.`;
+              }
+            }),
+          );
+        } else {
+          KHO.toan = MAU_TOAN;
+          MON.forEach((m) => {
+            if (!KHO[m.id])
+              LOI[m.id] =
+                "Đang mở trực tiếp index.html nên trang không đọc được file đề. Hãy chạy server.py, hoặc nạp file đề bên dưới.";
+          });
+        }
+        trangChu();
+      })();
+    </script>
+  </body>
 </html>
