@@ -8,7 +8,7 @@
  */
 const TEN_TRANG = 'Điểm';
 const COT = ['Ngày nộp', 'Môn', 'Đề', 'Học sinh', 'Điểm', 'Thời gian (giây)', 'Mã đề', 'Mã lượt nộp'];
-const SO_DONG_HIEN = 100; // số kết quả cao nhất gửi về trang cho mỗi đề
+const SO_DONG_HIEN = 1000; // số kết quả cao nhất gửi về trang cho mỗi đề
 
 function layTrang() {
   const bang = SpreadsheetApp.getActiveSpreadsheet();
@@ -35,12 +35,18 @@ function chu(s, toiDa) {
   return "'" + String(s === undefined ? '' : s).trim().slice(0, toiDa);
 }
 
+// Thời điểm nộp bài, để trống nếu ô Ngày nộp không phải ngày giờ
+function thoiDiem(o) {
+  const d = new Date(o);
+  return o && !isNaN(d) ? d.toISOString() : '';
+}
+
 // Trang web đọc bảng xếp hạng của một đề: ?maDe=toan/ma-de
 function doGet(e) {
   const maDe = String((e && e.parameter && e.parameter.maDe) || '');
   const ds = docDong(layTrang())
     .filter(r => String(r[6]) === maDe && String(r[3]).trim())
-    .map(r => ({ ten: String(r[3]), diem: Number(r[4]), thoiGianGiay: Number(r[5]) }))
+    .map(r => ({ ten: String(r[3]), diem: Number(r[4]), thoiGianGiay: Number(r[5]), ngay: thoiDiem(r[0]) }))
     .sort((x, y) => y.diem - x.diem || x.thoiGianGiay - y.thoiGianGiay)
     .slice(0, SO_DONG_HIEN);
   return traJson({ bangXepHang: { [maDe]: ds } });

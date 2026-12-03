@@ -3,208 +3,1297 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Góc Ôn Tập Lớp 3</title>
+    <title>Ôn Thi HK1</title>
+    <meta
+      name="description"
+      content="Ôn thi học kỳ 1 lớp 3: làm đề có tính giờ, xem đáp án và bảng xếp hạng."
+    />
+    <meta name="theme-color" content="#14804a" />
+    <link rel="icon" type="image/png" sizes="32x32" href="hinh/logo-32.png" />
+    <link rel="icon" type="image/svg+xml" href="hinh/logo.svg" />
+    <link rel="apple-touch-icon" href="hinh/logo-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+    />
     <style>
       :root {
-        --c: #15803d;
-        --d: #14532d;
-        --a: #15803d;
-        --bg: #f1f9f2;
-        --t: #1a2e20;
-        --m: #55695c;
+        --c: #14804a;
+        --d: #0c4a2c;
+        --nhat: #e3f5ea;
+        --vang: #ffd24a;
+        --bg: #f5faf6;
+        --t: #16291e;
+        --m: #56695d;
+        --vien: #d9e8de;
+        --do: #c62828;
+        --do-nhat: #fdeeee;
+        --mon: var(--c);
+        --bong: 0 1px 2px rgba(12, 74, 44, 0.06),
+          0 10px 28px rgba(12, 74, 44, 0.07);
+        --tieu-de: "Baloo 2", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
       }
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        font-family: "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
         background: var(--bg);
         color: var(--t);
-        font-size: 18px;
       }
-      header {
-        background: #fff;
-        border-bottom: 3px solid #bbe5c6;
-        color: var(--d);
-        padding: 14px 20px;
-        font-weight: 800;
-        font-size: 22px;
+      h1,
+      h2,
+      h3 {
+        font-family: var(--tieu-de);
+        line-height: 1.2;
+        margin: 0;
+        text-wrap: balance;
       }
-      main {
-        max-width: 940px;
-        margin: auto;
-        padding: 20px 16px 60px;
+      h2 {
+        font-size: 26px;
       }
-      .hero {
-        background: linear-gradient(120deg, var(--d), var(--c));
-        color: #fff;
-        border-radius: 18px;
-        padding: 28px;
-        text-align: center;
+      p {
+        margin: 0;
       }
-      .hero h1 {
-        margin: 0 0 8px;
-        font-size: 34px;
+      svg.i {
+        width: 1.25em;
+        height: 1.25em;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
-      .card {
-        background: #fff;
-        border: 2px solid #d5eadb;
-        border-radius: 16px;
-        padding: 20px;
-        margin-top: 16px;
-        overflow-x: auto;
+      :focus-visible {
+        outline: 3px solid #f0a800;
+        outline-offset: 2px;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 16px;
+      [hidden] {
+        display: none !important;
       }
+
+      /* Nút */
       button {
         font: inherit;
-        font-weight: 700;
-        border: 0;
-        border-radius: 10px;
-        padding: 12px 22px;
-        margin-top: 6px;
-        background: var(--a);
-        color: #fff;
+        color: inherit;
         cursor: pointer;
       }
-      button:hover {
+      .nut {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 10px 22px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--c);
+        color: #fff;
+        font-weight: 700;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .nut:hover {
         background: var(--d);
       }
-      button.phu {
-        background: #e0f3e5;
+      .nut:active {
+        transform: translateY(1px);
+      }
+      .nut.phu {
+        background: var(--nhat);
         color: var(--d);
       }
-      button.phu:hover {
-        background: #c8e9d1;
+      .nut.phu:hover {
+        background: #cdebd8;
       }
-      input[type="text"] {
-        font: inherit;
-        padding: 10px 12px;
-        border: 2px solid #a9d3b5;
-        border-radius: 10px;
-        max-width: 100%;
+      .nut.vang {
+        background: var(--vang);
+        color: #3b2c00;
       }
-      .clock {
+      .nut.vang:hover {
+        background: #ffdf7d;
+      }
+      .nut.mo {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+      .nut.mo:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .nut.do {
+        background: var(--do);
+      }
+      .nut.do:hover {
+        background: #971c1c;
+      }
+      .nut-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        flex: none;
+        border: 0;
+        border-radius: 12px;
+        background: var(--nhat);
+        color: var(--d);
+      }
+      .nut-icon:hover {
+        background: #cdebd8;
+      }
+      .lien-ket {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--c);
+        font-weight: 600;
+      }
+      .lien-ket:hover {
+        color: var(--d);
+        text-decoration: underline;
+      }
+
+      /* Thanh trên cùng */
+      header {
         position: sticky;
         top: 0;
-        z-index: 2;
-        background: var(--d);
-        color: #fff;
-        border-radius: 0 0 14px 14px;
-        padding: 10px 20px;
-        display: flex;
-        justify-content: space-between;
-        font-weight: 800;
+        z-index: 5;
+        background: #fff;
+        border-bottom: 1px solid var(--vien);
       }
-      .clock.gap {
-        background: #b91c1c;
+      .dau-trang {
+        max-width: 1152px;
+        margin: auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ten-app {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: var(--tieu-de);
+        font-weight: 800;
+        font-size: 24px;
+        line-height: 1.2;
+        color: var(--d);
+        white-space: nowrap;
+      }
+      .ten-app img {
+        width: 42px;
+        height: 42px;
+      }
+      .muc {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 12px;
+        background: none;
+        font-weight: 600;
+        color: var(--m);
+        white-space: nowrap;
+      }
+      .muc:hover {
+        background: var(--nhat);
+        color: var(--d);
+      }
+      .muc[aria-current="page"] {
+        background: var(--nhat);
+        color: var(--d);
+      }
+      body.dang-thi header,
+      body.dang-thi footer {
+        display: none;
+      }
+      main {
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 20px 16px 24px;
+        flex: 1;
+      }
+      footer {
+        padding: 0 16px 14px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--m);
+      }
+
+      /* Trang chủ */
+      .chao {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 32px 14px 40px;
+        border-radius: 24px;
+        background: #11703f;
+        color: #fff;
+        overflow: hidden;
+      }
+      .chao h1 {
+        font-size: clamp(30px, 3.6vw, 44px);
+        font-weight: 800;
+        line-height: 1.12;
+      }
+      .chao p {
+        margin: 8px 0 16px;
+        max-width: 34em;
+        color: #dff3e6;
+      }
+      .chao svg.tranh {
+        width: 100%;
+        max-height: 216px;
+        display: block;
+      }
+      .hang-nut {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .tua {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 16px;
+        margin: 20px 0 12px;
+      }
+      .tua span {
+        color: var(--m);
+      }
+      .luoi-mon {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 16px;
+      }
+      .the-mon {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px 18px;
+        border: 1px solid var(--vien);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: var(--bong);
+        text-align: left;
+        transition:
+          transform 0.18s,
+          border-color 0.18s;
+      }
+      .the-mon:hover {
+        transform: translateY(-4px);
+        border-color: var(--mon);
+      }
+      .o-mon {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        flex: none;
+        border-radius: 18px;
+        background: var(--mon);
+        color: #fff;
+        font-size: 29px;
+      }
+      .the-mon .o-mon {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        font-size: 25px;
+      }
+      .the-mon b {
+        display: block;
+        font-family: var(--tieu-de);
+        font-size: 24px;
+        line-height: 1.2;
+      }
+      .the-mon small {
+        display: block;
+        margin-top: 2px;
+        font-size: 15px;
+        color: var(--m);
+      }
+      .the-mon.trong .o-mon {
+        background: #e6ece8;
+        color: #6a7b70;
+      }
+
+      /* Khung hai cột: nội dung chính bên trái, bảng xếp hạng bên phải */
+      .the {
+        background: #fff;
+        border: 1px solid var(--vien);
+        border-radius: 22px;
+        box-shadow: var(--bong);
+        padding: 22px;
+      }
+      .hai-cot {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+        align-items: start;
+        gap: 24px;
+        margin-top: 24px;
+      }
+      .cot-phu {
+        position: sticky;
+        top: 88px;
+        max-height: calc(100vh - 112px);
+        overflow-y: auto;
+      }
+      .tabs {
+        display: none;
+      }
+      .dau-mon {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 4px;
+        padding: 24px 28px;
+        border-radius: 24px;
+        background: var(--mon);
+        color: #fff;
+      }
+      .dau-mon .o-mon {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .dau-mon h1 {
+        font-size: 36px;
+      }
+      .ds-de {
+        display: grid;
+        gap: 14px;
+      }
+      .the-de {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .the-de .so {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border-radius: 16px;
+        background: var(--mon-nhat, var(--nhat));
+        color: var(--mon);
+        font: 800 28px/1 var(--tieu-de);
+      }
+      .the-de > div {
+        flex: 1;
+        min-width: 0;
+      }
+      .the-de h2 {
+        font-size: 22px;
+      }
+      .the-de p,
+      .phu-chu {
+        color: var(--m);
+        font-size: 15px;
+      }
+      .trong-rong {
+        padding: 36px 20px;
+        text-align: center;
+        color: var(--m);
+      }
+      .trong-rong svg.i {
+        display: block;
+        margin: 0 auto 10px;
+        font-size: 36px;
+        color: #8fb59e;
+      }
+      .trong-rong .nut {
+        margin-top: 16px;
+      }
+      details.gv {
+        margin-top: 20px;
+        color: var(--m);
+        font-size: 15px;
+      }
+      details.gv summary {
+        cursor: pointer;
+        padding: 10px 0;
+      }
+      details.gv input {
+        font: inherit;
+        max-width: 100%;
+        margin-top: 6px;
+      }
+
+      /* Bảng xếp hạng */
+      .bxh-dau {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .bxh-dau h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 23px;
+      }
+      .bxh-dau h2 svg {
+        color: #c98a00;
+      }
+      table.bxh {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      .bxh th {
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--m);
+        border-bottom: 1px solid var(--vien);
+      }
+      .bxh td {
+        padding: 12px;
+        border-bottom: 1px solid #ebf3ee;
+      }
+      .bxh tr:last-child td {
+        border-bottom: 0;
+      }
+      .bxh .ten {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .bxh .diem {
+        font: 800 22px/1 var(--tieu-de);
+        color: var(--c);
+      }
+      .bxh .de,
+      .bxh .luc {
+        color: var(--m);
+      }
+      .bxh .luc {
+        white-space: nowrap;
+      }
+      .huy {
+        display: inline-grid;
+        place-items: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 6px;
+        border-radius: 17px;
+        background: #eef4f0;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .huy.h1 {
+        background: #ffd24a;
+        color: #4a3700;
+      }
+      .huy.h2 {
+        background: #d5dde3;
+        color: #2f3b44;
+      }
+      .huy.h3 {
+        background: #f0b98a;
+        color: #4f2a0b;
+      }
+      .bxh tr.toi td {
+        background: #fff7dc;
+      }
+      .nhan {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 1px 9px;
+        border-radius: 10px;
+        background: #ffd24a;
+        color: #4a3700;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .gon table.bxh,
+      .gon .bxh tbody {
+        display: block;
+      }
+      .gon .bxh thead {
+        display: none;
+      }
+      .gon .bxh tr {
+        display: grid;
+        grid-template: "h ten diem" auto "h de diem" auto "h luc diem" auto / 46px 1fr auto;
+        align-items: center;
+        padding: 9px 8px;
+        border-bottom: 1px solid #ebf3ee;
+      }
+      .gon .bxh tr:last-child {
+        border-bottom: 0;
+      }
+      .gon .bxh tr.toi {
+        background: #fff7dc;
+        border-radius: 12px;
+      }
+      .gon .bxh td {
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      .gon .h {
+        grid-area: h;
+      }
+      .gon .ten {
+        grid-area: ten;
+        line-height: 1.35;
+      }
+      .gon .de {
+        grid-area: de;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .gon .luc {
+        grid-area: luc;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .gon .diem {
+        grid-area: diem;
+        padding-left: 10px !important;
+        font-size: 26px;
+      }
+      .bxh-cuoi {
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--m);
+      }
+      .bxh-cuoi .nut {
+        width: 100%;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+      .buc {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: end;
+        gap: 12px;
+        margin: 8px 0 20px;
+        padding: 0;
+        list-style: none;
+        text-align: center;
+      }
+      .buc li {
+        min-width: 0;
+        padding: 18px 10px;
+        border-radius: 20px;
+        background: #f1f5f3;
+      }
+      .buc .b1 {
+        order: 2;
+        padding: 26px 10px 34px;
+        background: #fff1c2;
+      }
+      .buc .b2 {
+        order: 1;
+      }
+      .buc .b3 {
+        order: 3;
+        background: #fbeadb;
+      }
+      .buc .huy {
+        min-width: 42px;
+        height: 42px;
+        border-radius: 21px;
+        font-size: 19px;
+      }
+      .buc b {
+        display: block;
+        margin-top: 8px;
+        font-size: 18px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .buc strong {
+        display: block;
+        margin: 4px 0;
+        font: 800 34px/1.1 var(--tieu-de);
+        color: var(--d);
+      }
+      .buc span.ct {
+        display: block;
+        font-size: 14px;
+        line-height: 1.45;
+        color: #4b5d52;
+      }
+      .chon-mon {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .chon-mon button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 8px 18px;
+        border: 1px solid var(--vien);
+        border-radius: 23px;
+        background: #fff;
+        font-weight: 600;
+      }
+      .chon-mon button:hover {
+        border-color: var(--mon);
+      }
+      .chon-mon button[aria-pressed="true"] {
+        background: var(--mon);
+        border-color: var(--mon);
+        color: #fff;
+      }
+      .tai-cho i {
+        display: block;
+        height: 46px;
+        margin-top: 10px;
+        border-radius: 12px;
+        background: #eaf2ed;
+        animation: nhay 1.2s ease-in-out infinite alternate;
+      }
+      @keyframes nhay {
+        to {
+          opacity: 0.45;
+        }
+      }
+
+      /* Làm bài */
+      .thanh {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        max-width: 820px;
+        margin: -20px auto 20px;
+        padding: 12px 16px;
+        background: #fff;
+        border: 1px solid var(--vien);
+        border-top: 0;
+        border-radius: 0 0 22px 22px;
+        box-shadow: var(--bong);
+      }
+      .thanh-tren {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .thanh-ten {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.35;
+      }
+      .thanh-ten b,
+      .thanh-ten span {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .thanh-ten span {
+        font-size: 14px;
+        color: var(--m);
+      }
+      .gio {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        background: var(--nhat);
+        color: var(--d);
+        font-weight: 700;
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .gap .gio {
+        background: var(--do);
+        color: #fff;
+      }
+      .o-cau {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 3px;
+        overflow-x: auto;
+      }
+      .o-cau button {
+        flex: 1 0 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid var(--vien);
+        border-radius: 10px;
+        background: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--m);
+      }
+      .o-cau button:hover {
+        border-color: var(--c);
+      }
+      .o-cau button.xong {
+        background: var(--c);
+        border-color: var(--c);
+        color: #fff;
+      }
+      .khung-thi:not(.hai-cot) {
+        max-width: 820px;
+        margin: auto;
+      }
+      .cau {
+        margin-bottom: 16px;
+        scroll-margin-top: 140px;
+      }
+      .cau-so {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font: 700 18px/1.3 var(--tieu-de);
+        color: var(--mon);
+      }
+      .cau-hoi {
+        margin: 4px 0 14px;
+        font-size: 19px;
+        font-weight: 500;
+      }
+      .cau img {
+        display: block;
+        max-width: 100%;
+        margin: 0 0 14px;
+        border-radius: 12px;
       }
       .chon {
-        display: block;
-        border: 2px solid #d5eadb;
-        border-radius: 10px;
-        padding: 10px 14px;
-        margin-top: 8px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 56px;
+        margin-top: 10px;
+        padding: 9px 14px;
+        border: 2px solid var(--vien);
+        border-radius: 16px;
         cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .chon input {
+        position: absolute;
+        opacity: 0;
+      }
+      .chon i {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        border-radius: 50%;
+        background: #edf4ef;
+        font-style: normal;
+        font-weight: 700;
+      }
+      .chon:hover {
+        border-color: #9ccbb0;
+      }
+      .chon:has(input:focus-visible) {
+        outline: 3px solid #f0a800;
+        outline-offset: 2px;
       }
       .chon:has(input:checked) {
         border-color: var(--c);
-        background: #e0f3e5;
+        background: var(--nhat);
       }
-      input {
-        accent-color: var(--c);
+      .chon:has(input:checked) i {
+        background: var(--c);
+        color: #fff;
       }
-      img {
+      input[type="text"] {
+        font: inherit;
         max-width: 100%;
-        display: block;
-        margin: 10px 0;
+        padding: 11px 14px;
+        border: 2px solid #b5d3c1;
+        border-radius: 14px;
+        background: #fff;
+        color: inherit;
+      }
+      input[type="text"]:focus {
+        outline: 3px solid #bfe6cf;
+        border-color: var(--c);
       }
       .o {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
         margin-top: 10px;
       }
       .o input {
-        width: 120px;
-        margin: 0 8px;
+        width: 150px;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      /* Chấm bài */
+      .cham {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 11px;
+        border-radius: 12px;
+        font: 600 14px/1.5 "Be Vietnam Pro", "Segoe UI", sans-serif;
+      }
+      .dung .cham {
+        background: var(--nhat);
+        color: var(--d);
+      }
+      .sai .cham {
+        background: var(--do-nhat);
+        color: #a31f1f;
+      }
+      .da-nop .chon {
+        cursor: default;
+      }
+      .da-nop .chon:hover {
+        border-color: var(--vien);
+      }
+      .sai .chon:has(input:checked) {
+        border-color: var(--do) !important;
+        background: var(--do-nhat);
+      }
+      .sai .chon:has(input:checked) i {
+        background: var(--do);
+      }
+      .da-nop .chon.dap-an {
+        border-color: var(--c) !important;
+        background: var(--nhat);
+      }
+      .da-nop .chon.dap-an i {
+        background: var(--c);
+        color: #fff;
+      }
+      .dap {
+        margin-top: 14px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--nhat);
+      }
+      .ket-qua {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 30px 36px;
+        border-radius: 28px;
+        background: #11703f;
+        color: #fff;
+      }
+      .vong {
+        --p: 0;
+        display: grid;
+        place-items: center;
+        width: 164px;
+        height: 164px;
+        flex: none;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--vang) calc(var(--p) * 1%),
+          rgba(255, 255, 255, 0.2) 0
+        );
+      }
+      .vong div {
+        display: grid;
+        place-content: center;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: #11703f;
         text-align: center;
       }
-      .card.dung {
-        border-color: #16a34a;
+      .vong b {
+        font: 800 50px/1 var(--tieu-de);
       }
-      .card.sai {
-        border-color: #dc2626;
+      .vong span {
+        font-size: 15px;
+        color: #dff3e6;
       }
-      .card.sai .chon:has(input:checked) {
-        border-color: #dc2626;
-        background: #fef2f2;
+      .ket-qua h1 {
+        font-size: 36px;
       }
-      .card.sai input {
-        accent-color: #dc2626;
+      .so-lieu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 26px;
+        margin: 10px 0 6px;
       }
-      .mon {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        margin-top: 16px;
+      .so-lieu b {
+        font-size: 19px;
       }
-      .mon .card {
-        margin: 0;
+      #tt {
+        min-height: 26px;
+        margin-bottom: 16px;
+        color: #dff3e6;
+      }
+      #tt.loi-gui {
+        padding: 12px 16px;
+        border-radius: 14px;
         background: #fff;
-        color: var(--d);
-        font-size: 22px;
-        border: 2px solid #d5eadb;
+        color: #8d1a1a;
+        font-weight: 500;
       }
-      .mon .card:hover,
-      .mon .card:focus-visible {
-        background: #e0f3e5;
-        border-color: var(--c);
+      #tt.loi-gui .nut {
+        margin-top: 10px;
       }
-      .mon .hinh,
-      .mon small {
-        display: block;
+
+      /* Hộp thoại */
+      dialog.hop {
+        width: min(440px, calc(100vw - 32px));
+        padding: 28px;
+        border: 0;
+        border-radius: 26px;
+        color: var(--t);
+        text-align: center;
+        box-shadow: 0 24px 70px rgba(6, 40, 23, 0.32);
       }
-      .mon .hinh {
-        font-size: 44px;
+      dialog.hop[open] {
+        animation: hien 0.2s ease-out;
       }
-      .mon small {
-        font-size: 16px;
-        font-weight: 400;
-        margin-top: 4px;
+      dialog.hop::backdrop {
+        background: rgba(8, 44, 26, 0.55);
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
+      @keyframes hien {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+        }
       }
-      td,
-      th {
-        text-align: left;
-        padding: 8px;
-        border-bottom: 1px solid #dcebe0;
+      .hop-hinh {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: var(--nhat);
+        color: var(--c);
+        font-size: 30px;
       }
-      small {
+      .hop-hinh.canh-bao {
+        background: #fff1c2;
+        color: #8a5d00;
+      }
+      .hop-than {
+        margin-top: 8px;
         color: var(--m);
       }
-      .hero small {
-        color: #d6f5de;
+      .hop-than label {
+        display: block;
+        margin: 18px 0 6px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--t);
+      }
+      .hop-than input {
+        width: 100%;
+      }
+      .hop-loi {
+        min-height: 24px;
+        margin-top: 4px;
+        text-align: left;
+        font-size: 15px;
+        color: var(--do);
+      }
+      .hop-nut {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .hop-nut .nut {
+        flex: 1;
+        padding: 10px 12px;
+      }
+
+      /* Màn hình cao thì trang chủ được rộng rãi hơn */
+      @media (min-width: 961px) and (min-height: 880px) {
+        .chao {
+          padding: 28px 32px 28px 48px;
+        }
+        .chao h1 {
+          font-size: 54px;
+        }
+        .chao p {
+          margin: 14px 0 24px;
+          font-size: 18px;
+        }
+        .chao svg.tranh {
+          max-height: 320px;
+        }
+        .tua {
+          margin: 32px 0 16px;
+        }
+        .the-mon {
+          gap: 14px;
+          padding: 20px;
+        }
+      }
+      @media (max-width: 960px) {
+        .hai-cot {
+          display: block;
+        }
+        .cot-phu {
+          position: static;
+          max-height: none;
+        }
+        .tabs {
+          display: flex;
+          gap: 6px;
+          margin-top: 18px;
+          padding: 5px;
+          border-radius: 18px;
+          background: #e2efe7;
+        }
+        .tabs button {
+          flex: 1;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-height: 46px;
+          padding: 6px 8px;
+          border: 0;
+          border-radius: 14px;
+          background: none;
+          font-weight: 600;
+          color: var(--m);
+        }
+        .tabs button[aria-pressed="true"] {
+          background: #fff;
+          color: var(--d);
+          box-shadow: var(--bong);
+        }
+        .hai-cot {
+          margin-top: 16px;
+        }
+        .hai-cot[data-tab="chinh"] > .cot-phu,
+        .hai-cot[data-tab="phu"] > :not(.cot-phu) {
+          display: none;
+        }
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 12px 14px 14px;
+        }
+        .muc.ve-nha {
+          display: none;
+        }
+        .ten-app {
+          font-size: 21px;
+        }
+        .ten-app img {
+          width: 38px;
+          height: 38px;
+        }
+        .chao {
+          grid-template-columns: 1fr 124px;
+          gap: 8px;
+          padding: 14px 12px 14px 18px;
+        }
+        .chao h1 {
+          font-size: 25px;
+        }
+        .chao p {
+          margin: 6px 0 0;
+          font-size: 15px;
+          line-height: 1.45;
+        }
+        .chao .hang-nut {
+          display: none; /* đã có trên thanh đầu trang */
+        }
+        .tua {
+          margin: 14px 0 8px;
+        }
+        .tua h2 {
+          font-size: 22px;
+        }
+        .tua span {
+          display: none;
+        }
+        .o-cau {
+          gap: 4px;
+        }
+        .o-cau button {
+          flex-basis: 28px;
+        }
+        .luoi-mon {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .the-mon {
+          flex-direction: row;
+          align-items: center;
+          gap: 14px;
+          padding: 8px 12px;
+          border-radius: 18px;
+        }
+        .the-mon .o-mon {
+          width: 46px;
+          height: 46px;
+          border-radius: 14px;
+          font-size: 22px;
+        }
+        .the-mon b {
+          font-size: 20px;
+        }
+        .the-mon small {
+          margin: 0;
+          font-size: 14px;
+        }
+        .the-mon:hover {
+          transform: none;
+        }
+        .dau-mon {
+          padding: 18px;
+        }
+        .dau-mon h1 {
+          font-size: 30px;
+        }
+        .the {
+          padding: 18px;
+        }
+        .the-de {
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+        .the-de .nut {
+          width: 100%;
+        }
+        .thanh {
+          margin: -12px -14px 16px;
+          padding: 10px 12px;
+        }
+        .thanh-tren {
+          gap: 8px;
+        }
+        .thanh .nut {
+          padding: 10px 14px;
+        }
+        .gio {
+          padding: 6px 9px;
+          font-size: 18px;
+        }
+        .gio svg {
+          display: none;
+        }
+        .ket-qua {
+          flex-direction: column;
+          gap: 18px;
+          padding: 26px 20px;
+          text-align: center;
+        }
+        .so-lieu,
+        .ket-qua .hang-nut {
+          justify-content: center;
+        }
+        .buc {
+          gap: 8px;
+        }
+        .buc li {
+          padding-left: 6px;
+          padding-right: 6px;
+        }
+        .buc b {
+          font-size: 16px;
+        }
+        .buc span.ct {
+          font-size: 13px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <header>📚 Góc Ôn Tập Lớp 3</header>
-    <main id="app"></main>
+    <header>
+      <div class="dau-trang">
+        <button type="button" class="ten-app" data-di="nha">
+          <img src="hinh/logo.svg" alt="" />Ôn Thi HK1
+        </button>
+        <button type="button" class="muc ve-nha" data-di="nha">Trang chủ</button>
+        <button type="button" class="muc" data-di="xep-hang">
+          Bảng xếp hạng
+        </button>
+      </div>
+    </header>
+    <main id="app"><p class="trong-rong">Đang tải đề thi…</p></main>
+    <footer>Ôn Thi HK1 · Lớp 3</footer>
     <script>
       // Link Apps Script (kết thúc bằng /exec) để lưu bảng xếp hạng chung vào Google Sheets. Cách lấy: xem HUONG_DAN.md
       // Để trống thì lưu qua server.py, hoặc lưu tạm trong trình duyệt nếu không có server.py
       const LINK_SHEETS =
-        "https://script.google.com/macros/s/AKfycbwhSfqkPtXIrG-CZapj6eJxh5nsYViXoUW9ir9uCgAdYIg95iV-LCithBwhCp7yFvx4/exec";
+        "https://script.google.com/macros/s/AKfycbyFdR0k2erw9R8v8tepNaiYrEcEMMgdF98AgLAPvoR6iua5OyaIAdswN514y4chh7c/exec";
       // Danh sách môn. Thêm môn: thêm một dòng ở đây và tạo file de_thi/<id>.json
+      // Có thể thêm: mau (màu đậm), nhat (màu nhạt cùng tông), net (nét vẽ biểu tượng, khung 24x24). Bỏ trống thì dùng màu xanh và hình quyển sách
       const MON = [
-        { id: "toan", ten: "Toán", hinh: "🔢" },
-        { id: "tieng_viet", ten: "Tiếng Việt", hinh: "📖" },
-        { id: "cong_nghe", ten: "Công nghệ", hinh: "🔧" },
-        { id: "tin_hoc", ten: "Tin học", hinh: "💻" },
-        { id: "tieng_anh", ten: "Tiếng Anh", hinh: "🔤" },
+        {
+          id: "toan",
+          ten: "Toán",
+          mau: "#2563eb",
+          nhat: "#e5edfe",
+          net: "M4.5 7.5h6M7.5 4.5v6M14 7.5h5.5M5.5 14.5l4.5 4.5M10 14.5L5.5 19M14 16.8h5.5M16.8 14v.01M16.8 19.5v.01",
+        },
+        {
+          id: "tieng_viet",
+          ten: "Tiếng Việt",
+          mau: "#be185d",
+          nhat: "#fde8f1",
+          net: "M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13",
+        },
+        {
+          id: "cong_nghe",
+          ten: "Công nghệ",
+          mau: "#b45309",
+          nhat: "#fdf0df",
+          net: "M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.5 1.3 2.4h5c0-.9.5-1.7 1.3-2.4A6 6 0 0 0 12 3z",
+        },
+        {
+          id: "tin_hoc",
+          ten: "Tin học",
+          mau: "#7c3aed",
+          nhat: "#f0e9fe",
+          net: "M4.5 4h15A1.5 1.5 0 0 1 21 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 14.5v-9A1.5 1.5 0 0 1 4.5 4zM8.5 20h7M12 16v4",
+        },
+        {
+          id: "tieng_anh",
+          ten: "Tiếng Anh",
+          mau: "#0e7490",
+          nhat: "#e0f3f7",
+          net: "M4 4h16v12.5h-9.5L6 20.5v-4H4zM9 13.5l3-7 3 7M10.1 11.2h3.8",
+        },
       ];
       // Đề Toán mẫu, chỉ dùng khi mở trực tiếp index.html (không qua server.py)
       const MAU_TOAN = {
@@ -368,7 +1457,7 @@
       let coMayChu = false,
         ten = "",
         hen = null;
-      const khoa = (de) => mon.id + "/" + de.ma; // xếp hạng tách theo môn, kể cả khi hai môn trùng mã đề
+      const khoa = (de, m) => m.id + "/" + de.ma; // điểm lưu theo từng đề, kể cả khi hai môn trùng mã đề
       const esc = (s) =>
         String(s).replace(
           /[&<>"']/g,
@@ -385,6 +1474,15 @@
         String(Math.floor(s / 60)).padStart(2, "0") +
         ":" +
         String(s % 60).padStart(2, "0");
+      // Thời điểm nộp bài theo giờ Việt Nam (UTC+7), dạng 17:05:09 03/12/2026, dù máy đang xem ở múi giờ nào
+      const ngayGio = (s) => {
+        const d = new Date(s);
+        if (!s || isNaN(d)) return "—";
+        const [ngay, gio] = new Date(d.getTime() + 7 * 3600 * 1000)
+          .toISOString()
+          .split("T");
+        return gio.slice(0, 8) + " " + ngay.split("-").reverse().join("/");
+      };
       const chuan = (s) =>
         String(s).normalize("NFC").toLowerCase().replace(/\s+/g, "");
       const sapXep = (a) =>
@@ -416,13 +1514,19 @@
         });
         return r.json();
       }
-      async function docBXH(maDe) {
+      // Đọc điểm của các đề trong danh sách mã đề
+      async function docBXH(dsMa) {
         if (LINK_SHEETS) {
-          const d = await goiSheets(
-            LINK_SHEETS + "?maDe=" + encodeURIComponent(maDe),
+          const kq = await Promise.all(
+            dsMa.map((ma) =>
+              goiSheets(LINK_SHEETS + "?maDe=" + encodeURIComponent(ma)),
+            ),
           );
-          if (!d.bangXepHang) throw new Error("Không đọc được bảng xếp hạng");
-          return d;
+          if (!kq.every((d) => d.bangXepHang))
+            throw new Error("Không đọc được bảng xếp hạng");
+          return {
+            bangXepHang: Object.assign({}, ...kq.map((d) => d.bangXepHang)),
+          };
         }
         if (coMayChu) {
           try {
@@ -432,6 +1536,13 @@
         }
         return boNho;
       }
+      // Bảng xếp hạng của môn: gộp mọi lượt nộp của các đề, mỗi lượt một dòng
+      const gopTheoMon = (bang, dsDe, m) =>
+        sapXep(
+          dsDe.flatMap((de) =>
+            (bang[khoa(de, m)] || []).map((x) => ({ ...x, de: de.ten })),
+          ),
+        );
       // Trả về nơi đã lưu: 'chung' (Sheets hoặc server.py), 'may' (trình duyệt này), 'loi' (chưa gửi được lên Sheets)
       async function luu(kq) {
         if (LINK_SHEETS) {
@@ -486,77 +1597,184 @@
             ),
         );
 
-      function trangChu() {
+      // Nét vẽ của các biểu tượng, khung 24x24
+      const NET = {
+        cup: "M8 4h8v6a4 4 0 0 1-8 0zM8 5.5H4.5A3.5 3.5 0 0 0 8 10M16 5.5h3.5A3.5 3.5 0 0 1 16 10M12 14v3.5M8.5 20.5h7M9.5 20.5c0-2 1-3 2.5-3s2.5 1 2.5 3",
+        gio: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2",
+        lui: "M15 5l-7 7 7 7",
+        toi: "M5 12h14M13 6l6 6-6 6",
+        dong: "M6 6l12 12M18 6L6 18",
+        dung: "M5 12.5l4.5 4.5L19 7.5",
+        canhBao: "M12 4l9 16H3zM12 10v4M12 17v.01",
+        lai: "M20 4.5V10h-5.5M19.5 10A8 8 0 1 0 20 14",
+        but: "M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5",
+        sach: "M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13",
+      };
+      const ve = (net) =>
+        `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${net}"/></svg>`;
+      const mauMon = (m) =>
+        `--mon:${m.mau || "#14804a"};--mon-nhat:${m.nhat || "#e3f5ea"}`;
+      const hinhMon = (m) =>
+        `<span class="o-mon">${ve(m.net || NET.sach)}</span>`;
+
+      const TRANH = `<svg class="tranh" viewBox="0 0 440 340" aria-hidden="true">
+  <circle cx="220" cy="172" r="156" fill="#1d8a52"/>
+  <ellipse cx="220" cy="320" rx="172" ry="11" fill="#0b5730"/>
+  <g><rect x="66" y="276" width="308" height="42" rx="11" fill="#4f8df5"/><path d="M110 286h264v22H110a11 11 0 0 1 0-22z" fill="#fff"/><path d="M118 297h256" stroke="#cfdcf5" stroke-width="3"/></g>
+  <g><rect x="92" y="238" width="262" height="38" rx="10" fill="#8d5cf0"/><path d="M92 247h220a10 10 0 0 1 0 20H92z" fill="#fff"/><path d="M92 257h214" stroke="#ddd0f7" stroke-width="3"/></g>
+  <g><rect x="112" y="204" width="226" height="34" rx="10" fill="#f0654f"/><path d="M150 212h188v18H150a9 9 0 0 1 0-18z" fill="#fff"/><path d="M156 221h182" stroke="#f7d3cc" stroke-width="3"/></g>
+  <g transform="rotate(9 320 120)"><rect x="276" y="62" width="96" height="118" rx="12" fill="#fff"/><circle cx="324" cy="101" r="25" fill="none" stroke="#e5484d" stroke-width="4"/><text x="324" y="111" text-anchor="middle" font-family="'Baloo 2',Arial,sans-serif" font-weight="800" font-size="29" fill="#e5484d">10</text><path d="M292 143h64M292 159h42" stroke="#cfe3d7" stroke-width="6" stroke-linecap="round"/></g>
+  <path d="M176 146c-22 2-36-12-42-36" fill="none" stroke="#e9a90c" stroke-width="11" stroke-linecap="round"/><circle cx="133" cy="104" r="11" fill="#ffd24a"/>
+  <path d="M172 88l43-66 43 66z" fill="#fbe0b5"/><path d="M201.3 43L215 22l13.7 21c-8 6-19 6-27.4 0z" fill="#2c3b33"/>
+  <path d="M172 86c7-8 15-8 22 0 7-8 35-8 42 0 7-8 15-8 22 0v88h-86z" fill="#ffc933"/><path d="M172 86c7-8 15-8 22 0v88h-22z" fill="#ffdc75"/><path d="M236 86c7-8 15-8 22 0v88h-22z" fill="#f0b014"/>
+  <rect x="170" y="172" width="90" height="14" rx="4" fill="#d6dfe4"/><path d="M173 186h84v10a9 9 0 0 1-9 9h-66a9 9 0 0 1-9-9z" fill="#ff94a6"/>
+  <circle cx="200" cy="119" r="7" fill="#26332c"/><circle cx="230" cy="119" r="7" fill="#26332c"/><circle cx="202.5" cy="116.5" r="2.4" fill="#fff"/><circle cx="232.5" cy="116.5" r="2.4" fill="#fff"/>
+  <circle cx="189" cy="134" r="7" fill="#ff9d8a" opacity=".75"/><circle cx="241" cy="134" r="7" fill="#ff9d8a" opacity=".75"/><path d="M204 133c5 12 17 12 22 0z" fill="#8c2f2a"/>
+  <path d="M258 146c12 8 22 8 33 2" fill="none" stroke="#e9a90c" stroke-width="11" stroke-linecap="round"/><circle cx="293" cy="147" r="11" fill="#ffd24a"/>
+  <path d="M84 150l5.5 11.5 12.5 1.7-9.2 8.7 2.3 12.5L84 178.3l-11.1 6.1 2.3-12.5-9.2-8.7 12.5-1.7z" fill="#ffd24a"/><path d="M286 22l4 8.3 9 1.2-6.6 6.3 1.6 9-8-4.4-8 4.4 1.6-9-6.6-6.3 9-1.2z" fill="#ffd24a"/>
+  <circle cx="104" cy="66" r="6" fill="#8fd6ae"/><circle cx="384" cy="222" r="7" fill="#8fd6ae"/><path d="M48 226h16M56 218v16" stroke="#8fd6ae" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+      // Hộp thoại của trang, thay cho alert và confirm. Trả về true khi bấm nút đồng ý
+      function hop({ hinh, canhBao, tieuDe, than = "", dongY, huy, kiemTra }) {
+        return new Promise((xong) => {
+          const d = document.createElement("dialog");
+          d.className = "hop";
+          d.setAttribute("aria-labelledby", "hop-td");
+          d.innerHTML = `<form method="dialog"><div class="hop-hinh ${canhBao ? "canh-bao" : ""}">${ve(hinh)}</div>
+  <h2 id="hop-td">${tieuDe}</h2><div class="hop-than">${than}</div>
+  <div class="hop-nut">${huy ? `<button type="button" class="nut phu" data-huy>${huy}</button>` : ""}<button class="nut" value="ok">${dongY}</button></div></form>`;
+          d.querySelector("form").onsubmit = (e) => {
+            if (kiemTra && !kiemTra(d)) e.preventDefault();
+          };
+          const huyBo = () => d.close("");
+          if (huy) d.querySelector("[data-huy]").onclick = huyBo;
+          d.onmousedown = (e) => {
+            const r = d.getBoundingClientRect();
+            if (
+              e.target === d &&
+              (e.clientX < r.left ||
+                e.clientX > r.right ||
+                e.clientY < r.top ||
+                e.clientY > r.bottom)
+            )
+              huyBo(); // bấm ra ngoài hộp
+          };
+          d.onclose = () => {
+            d.remove();
+            xong(d.returnValue === "ok");
+          };
+          document.body.append(d);
+          d.showModal();
+        });
+      }
+
+      // Khi đang làm bài hoặc điểm chưa lưu xong, phải hỏi lại trước khi rời trang
+      let canhBaoRoi = null;
+      const giuTrang = (e) => {
+        e.preventDefault();
+        e.returnValue = "";
+      };
+      function datCanhBao(c) {
+        canhBaoRoi = c;
+        window.onbeforeunload = c ? giuTrang : null;
+      }
+      async function di(trang) {
+        if (canhBaoRoi && !(await hop(canhBaoRoi))) return;
+        datCanhBao(null);
         clearInterval(hen);
-        window.onbeforeunload = null;
-        mon = DATA = null;
-        app.innerHTML = `<div class="hero"><h1>Ôn tập học kỳ 1</h1><div>Em hãy chọn môn để làm bài thi thử</div></div>
-  <div class="grid mon">${MON.map((m) => {
-    const n = KHO[m.id]?.deThi.length;
-    return `<button class="card" data-mon="${m.id}"><span class="hinh">${m.hinh}</span>${esc(m.ten)}<small>${LOI[m.id] ? "⚠ Chưa đọc được đề" : n ? n + " đề" : "Chưa có đề"}</small></button>`;
-  }).join("")}</div>`;
-        app.querySelectorAll("[data-mon]").forEach(
+        document.body.classList.remove("dang-thi");
+        trang();
+        scrollTo(0, 0);
+      }
+      const danhDau = (muc) =>
+        document.querySelectorAll(".muc").forEach((b) => {
+          if (b.dataset.di === muc) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        });
+      document.querySelectorAll("[data-di]").forEach(
+        (b) =>
+          (b.onclick = () =>
+            di(
+              b.dataset.di === "nha"
+                ? trangChu
+                : () => trangXepHang(mon || MON.find((m) => soDe(m)) || MON[0]),
+            )),
+      );
+      const soDe = (m) => KHO[m.id]?.deThi.length || 0;
+
+      // Trên điện thoại, hai cột đổi thành hai thẻ để bảng xếp hạng không bị đẩy xuống cuối trang
+      const htmlTabs = (a, b) =>
+        `<div class="tabs"><button type="button" data-tab="chinh" aria-pressed="true">${a}</button><button type="button" data-tab="phu" aria-pressed="false">${b}</button></div>`;
+      function ganTabs(goc, khung) {
+        khung.dataset.tab = "chinh";
+        goc.querySelectorAll(".tabs button").forEach(
           (b) =>
             (b.onclick = () => {
-              trangMon(MON.find((m) => m.id === b.dataset.mon));
-              scrollTo(0, 0);
+              khung.dataset.tab = b.dataset.tab;
+              goc
+                .querySelectorAll(".tabs button")
+                .forEach((x) => x.setAttribute("aria-pressed", x === b));
             }),
         );
       }
 
-      function trangMon(m) {
-        clearInterval(hen);
-        window.onbeforeunload = null;
-        mon = m;
-        DATA = KHO[m.id];
-        const coDe = DATA?.deThi.length;
-        app.innerHTML = `<p><button class="phu" id="doi">← Chọn môn khác</button></p>
-  <div class="hero"><h1>${m.hinh} ${esc(m.ten)}</h1><div>${coDe ? `${DATA.deThi.length} đề · ${DATA.cauHinh.thoiGianPhut} phút mỗi đề` : "Ôn tập học kỳ 1"}</div></div>
-  ${
-    coDe
-      ? `<div class="card"><label>Họ và tên của em: <input type="text" id="ten" maxlength="40" value="${esc(ten)}" placeholder="Ví dụ: Nguyễn An - 3A"></label></div>
-  <div class="grid">${DATA.deThi
-    .map(
-      (
-        d,
-        i,
-      ) => `<div class="card"><h2>${esc(d.ten)}</h2><p><small>${d.cauHoi.length} câu</small></p>
-   <button data-lam="${i}">▶ Bắt đầu làm bài</button> <button class="phu" data-xh="${i}">🏆 Xếp hạng</button></div>`,
-    )
-    .join("")}</div>`
-      : `<div class="card">${LOI[m.id] ? "⚠ " + esc(LOI[m.id]) : "Môn này chưa có đề. Em hãy chọn môn khác nhé!"}</div>`
-  }
-  <div id="xh"></div>
-  <p><label><small>Giáo viên nạp file đề khác cho môn ${esc(m.ten)} (.json): </small><input type="file" id="nap" accept=".json"></label></p>`;
-        document.getElementById("doi").onclick = () => {
-          trangChu();
-          scrollTo(0, 0);
-        };
-        const o = document.getElementById("ten");
-        if (o) o.oninput = () => (ten = o.value);
-        app.querySelectorAll("[data-lam]").forEach(
-          (b) =>
-            (b.onclick = () => {
-              ten = o.value.trim();
-              if (!ten) {
-                alert("Em hãy nhập họ tên trước nhé!");
-                o.focus();
-                return;
-              }
-              lamBai(DATA.deThi[b.dataset.lam]);
-            }),
-        );
+      function trangChu() {
+        mon = DATA = null;
+        danhDau("nha");
+        const tongDe = MON.reduce((s, m) => s + soDe(m), 0),
+          tongCau = MON.flatMap((m) => KHO[m.id]?.deThi || []).reduce(
+            (s, d) => s + d.cauHoi.length,
+            0,
+          );
+        app.innerHTML = `<section class="chao"><div><h1>Ôn thi vui, điểm 10 về tay!</h1>
+  <p>Em chọn môn, làm đề có tính giờ, rồi xem mình đứng thứ mấy trên bảng xếp hạng nhé.</p>
+  <div class="hang-nut"><button type="button" class="nut vang" id="xemxh">${ve(NET.cup)} Xem bảng xếp hạng</button></div></div>${TRANH}</section>
+  <div class="tua"><h2>Hôm nay em ôn môn nào?</h2><span>${tongDe} đề · ${tongCau} câu hỏi</span></div>
+  <div class="luoi-mon">${MON.map(
+    (m) =>
+      `<button type="button" class="the-mon ${soDe(m) ? "" : "trong"}" style="${mauMon(m)}" data-mon="${m.id}">${hinhMon(m)}<span><b>${esc(m.ten)}</b><small>${LOI[m.id] ? "Chưa đọc được đề" : soDe(m) ? soDe(m) + " đề ôn tập" : "Sắp có đề"}</small></span></button>`,
+  ).join("")}</div>`;
+        app.querySelector("#xemxh").onclick = () =>
+          di(() => trangXepHang(MON.find((m) => soDe(m)) || MON[0]));
         app
-          .querySelectorAll("[data-xh]")
+          .querySelectorAll("[data-mon]")
           .forEach(
             (b) =>
               (b.onclick = () =>
-                hienBXH(
-                  DATA.deThi[b.dataset.xh],
-                  document.getElementById("xh"),
-                )),
+                di(() => trangMon(MON.find((m) => m.id === b.dataset.mon)))),
           );
-        document.getElementById("nap").onchange = async (e) => {
+      }
+
+      function trangMon(m) {
+        mon = m;
+        DATA = KHO[m.id];
+        danhDau("");
+        const coDe = soDe(m);
+        app.innerHTML = `<div style="${mauMon(m)}"><button type="button" class="lien-ket" id="doi">${ve(NET.lui)} Chọn môn khác</button>
+  <div class="dau-mon">${hinhMon(m)}<div><h1>${esc(m.ten)}</h1><p>${coDe ? `${coDe} đề · ${DATA.cauHinh.thoiGianPhut} phút mỗi đề` : "Ôn tập học kỳ 1"}</p></div></div>
+  ${
+    coDe
+      ? `${htmlTabs(ve(NET.but) + " Đề thi", ve(NET.cup) + " Xếp hạng")}
+  <div class="hai-cot" id="khung"><div class="ds-de">${DATA.deThi
+    .map(
+      (d, i) =>
+        `<article class="the the-de"><span class="so" aria-hidden="true">${i + 1}</span><div><h2>${esc(d.ten)}</h2><p>${d.cauHoi.length} câu · ${DATA.cauHinh.thoiGianPhut} phút</p></div><button type="button" class="nut" data-lam="${i}" aria-label="Làm bài ${esc(d.ten)}">Làm bài ${ve(NET.toi)}</button></article>`,
+    )
+    .join("")}</div><aside class="the cot-phu gon" id="xh"></aside></div>`
+      : `<div class="the trong-rong" style="margin-top:24px">${ve(LOI[m.id] ? NET.canhBao : NET.sach)}${LOI[m.id] ? esc(LOI[m.id]) : "Môn này chưa có đề. Em chọn môn khác nhé!"}</div>`
+  }
+  <details class="gv"><summary>Dành cho giáo viên</summary><label>Nạp file đề khác cho môn ${esc(m.ten)} (.json)<br><input type="file" id="nap" accept=".json"></label></details></div>`;
+        app.querySelector("#doi").onclick = () => di(trangChu);
+        app
+          .querySelectorAll("[data-lam]")
+          .forEach(
+            (b) => (b.onclick = () => chuanBi(DATA.deThi[b.dataset.lam])),
+          );
+        if (coDe) {
+          ganTabs(app, app.querySelector("#khung"));
+          hienBXH(app.querySelector("#xh"), m, { gon: true });
+        }
+        app.querySelector("#nap").onchange = async (e) => {
           try {
             const d = JSON.parse(await e.target.files[0].text());
             if (!hopLe(d) || !d.deThi.length) throw 0;
@@ -564,111 +1782,268 @@
             delete LOI[m.id];
             trangMon(m);
           } catch (x) {
-            alert(
-              "File đề chưa đúng cấu trúc. Hãy so với file mẫu de_thi/toan.json.",
-            );
+            e.target.value = "";
+            hop({
+              hinh: NET.canhBao,
+              canhBao: true,
+              tieuDe: "Không đọc được file đề",
+              than: "File chưa đúng cấu trúc. Hãy so với file mẫu de_thi/toan.json.",
+              dongY: "Đã hiểu",
+            });
           }
         };
       }
 
-      async function hienBXH(de, noi) {
-        const maDe = khoa(de),
-          tieuDe = `<h2>🏆 Bảng xếp hạng: ${esc(mon.ten)} - ${esc(de.ten)}</h2>`;
-        const lan = (noi.lan = {}); // bấm xem đề khác khi đề trước chưa tải xong thì bỏ kết quả cũ
-        noi.innerHTML = `<div class="card">${tieuDe}<p>Đang tải…</p></div>`;
+      // Hỏi tên rồi mới bắt đầu tính giờ
+      async function chuanBi(de) {
+        const ok = await hop({
+          hinh: NET.but,
+          tieuDe: esc(de.ten),
+          than: `<p>${de.cauHoi.length} câu hỏi, làm trong ${DATA.cauHinh.thoiGianPhut} phút</p>
+  <label for="ten">Tên và lớp của em</label><input type="text" id="ten" maxlength="40" value="${esc(ten)}" placeholder="Ví dụ: An 3A" autocomplete="off" autofocus><p class="hop-loi" role="alert"></p>`,
+          dongY: "Bắt đầu",
+          huy: "Để sau",
+          kiemTra: (d) => {
+            const o = d.querySelector("#ten");
+            ten = o.value.trim();
+            if (ten) return true;
+            d.querySelector(".hop-loi").textContent =
+              "Em nhập tên trước khi làm bài nhé!";
+            o.focus();
+            return false;
+          },
+        });
+        if (ok) di(() => lamBai(de));
+      }
+
+      // Trang bảng xếp hạng đầy đủ, chọn môn ở trên cùng
+      function trangXepHang(m) {
+        danhDau("xep-hang");
+        app.innerHTML = `<h1 style="font-size:38px">Bảng xếp hạng</h1>
+  <div class="chon-mon">${MON.map((x) => `<button type="button" style="${mauMon(x)}" data-mon="${x.id}">${ve(x.net || NET.sach)}${esc(x.ten)}</button>`).join("")}</div>
+  <section class="the" id="xh"></section>`;
+        const chon = (x) => {
+          mon = x;
+          DATA = KHO[x.id];
+          app
+            .querySelectorAll("[data-mon]")
+            .forEach((b) =>
+              b.setAttribute("aria-pressed", b.dataset.mon === x.id),
+            );
+          hienBXH(app.querySelector("#xh"), x);
+        };
+        app
+          .querySelectorAll("[data-mon]")
+          .forEach(
+            (b) =>
+              (b.onclick = () => chon(MON.find((x) => x.id === b.dataset.mon))),
+          );
+        chon(m);
+      }
+
+      const dongBXH = (r, i, toi) =>
+        `<tr class="${i === toi ? "toi" : ""}"><td class="h"><span class="huy h${i + 1}">${i + 1}</span></td><td class="ten">${esc(r.ten)}${i === toi ? '<span class="nhan">Bài vừa nộp</span>' : ""}</td><td class="de">${esc(r.de)}</td><td class="diem">${Number(r.diem)}</td><td class="luc">${ngayGio(r.ngay)}</td></tr>`;
+
+      // gon: bảng nhỏ bên cạnh, chỉ hiện 10 hạng đầu. kq: lượt vừa nộp, để tô sáng và báo hạng
+      async function hienBXH(noi, m, { gon = false, kq = null } = {}) {
+        const lan = (noi.lan = {}), // đổi môn khi môn trước chưa tải xong thì bỏ kết quả cũ
+          dsDe = KHO[m.id]?.deThi || [],
+          dsMa = dsDe.map((d) => khoa(d, m)),
+          tai = () => hienBXH(noi, m, { gon, kq }),
+          dau = `<div class="bxh-dau"><h2>${ve(NET.cup)}${gon ? "Bảng xếp hạng" : "Môn " + esc(m.ten)}</h2>${dsDe.length ? `<button type="button" class="nut-icon" data-tai aria-label="Tải lại bảng xếp hạng" title="Tải lại">${ve(NET.lai)}</button>` : ""}</div>`;
+        const dat = (html) => {
+          noi.innerHTML = dau + html;
+          noi
+            .querySelectorAll("[data-tai]")
+            .forEach((b) => (b.onclick = tai));
+        };
+        noi.classList.toggle("gon", gon || innerWidth <= 700);
+        if (!dsDe.length)
+          return dat(
+            `<div class="trong-rong">${ve(NET.sach)}Môn này chưa có đề nên chưa có xếp hạng.</div>`,
+          );
+        dat(
+          `<div class="tai-cho" role="status" aria-label="Đang tải bảng xếp hạng">${"<i></i>".repeat(gon ? 5 : 7)}</div>`,
+        );
         let ds;
         try {
-          ds = sapXep([...((await docBXH(maDe)).bangXepHang[maDe] || [])]);
+          ds = gopTheoMon((await docBXH(dsMa)).bangXepHang, dsDe, m);
         } catch (e) {}
-        if (noi.lan !== lan) return;
-        if (!ds) {
-          noi.innerHTML = `<div class="card">${tieuDe}<p>⚠ Chưa tải được bảng xếp hạng. Em kiểm tra mạng rồi thử lại nhé!</p><button class="phu" id="lai">Thử lại</button></div>`;
-          noi.querySelector("#lai").onclick = () => hienBXH(de, noi);
-          return;
-        }
-        noi.innerHTML = `<div class="card">${tieuDe}${ds.length ? `<table><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Thời gian</th></tr>${ds.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.ten)}</td><td>${Number(r.diem)}</td><td>${mmss(Number(r.thoiGianGiay))}</td></tr>`).join("")}</table>` : "<p>Chưa có kết quả.</p>"}
-  ${
-    LINK_SHEETS
-      ? ""
-      : `<p><button class="phu" id="tai">⬇ Tải file bảng xếp hạng (JSON)</button></p>
-  <small>${coMayChu ? "Điểm được ghi vào file bang_xep_hang.json." : "Điểm đang lưu tạm trong trình duyệt này."}</small>`
-  }</div>`;
-        if (!LINK_SHEETS)
+        if (noi.lan !== lan || !noi.isConnected) return;
+        if (!ds)
+          return dat(
+            `<div class="trong-rong">${ve(NET.canhBao)}Chưa tải được bảng xếp hạng. Em kiểm tra mạng rồi thử lại nhé!<br><button type="button" class="nut" data-tai>Thử lại</button></div>`,
+          );
+
+        // Lượt vừa nộp: cùng tên, đề, điểm, số giây; nếu có nhiều lượt giống hệt thì lấy lượt mới nhất
+        let toi = -1;
+        if (kq)
+          ds.forEach((r, i) => {
+            if (
+              chuan(r.ten) === chuan(kq.ten) &&
+              r.de === kq.de &&
+              Number(r.diem) === kq.diem &&
+              Number(r.thoiGianGiay) === kq.thoiGianGiay &&
+              (toi < 0 || new Date(r.ngay) > new Date(ds[toi].ngay))
+            )
+              toi = i;
+          });
+
+        const buc = !gon && ds.length >= 3;
+        let dong = ds.map((r, i) => dongBXH(r, i, toi));
+        if (buc) dong = dong.slice(3);
+        if (gon)
+          dong = dong.filter((_, i) => i < 10 || i === toi);
+        dat(
+          !ds.length
+            ? `<div class="trong-rong">${ve(NET.cup)}Chưa có ai nộp bài. Em hãy là người đầu tiên nhé!</div>`
+            : `${
+                buc
+                  ? `<ol class="buc">${ds
+                      .slice(0, 3)
+                      .map(
+                        (r, i) =>
+                          `<li class="b${i + 1}"><span class="huy h${i + 1}">${i + 1}</span><b>${esc(r.ten)}</b><strong>${Number(r.diem)}</strong><span class="ct">${esc(r.de)}<br>${ngayGio(r.ngay)}</span></li>`,
+                      )
+                      .join("")}</ol>`
+                  : ""
+              }${dong.length ? `<table class="bxh"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Đề</th><th>Điểm</th><th>Thời gian nộp</th></tr></thead><tbody>${dong.join("")}</tbody></table>` : ""}
+  <div class="bxh-cuoi">${gon && ds.length > dong.length ? `<button type="button" class="nut phu" data-het>Xem cả ${ds.length} lượt</button>` : ""}<p>Mỗi lần nộp bài là một dòng. Bằng điểm thì lần nào làm nhanh hơn xếp trên.</p></div>`,
+        );
+        const dongToi = noi.querySelector("tr.toi"); // cuộn riêng trong bảng để thấy lượt vừa nộp
+        if (dongToi)
+          noi.scrollTop = dongToi.offsetTop - noi.clientHeight / 2;
+        const het = noi.querySelector("[data-het]");
+        if (het) het.onclick = () => di(() => trangXepHang(m));
+        if (!LINK_SHEETS && !gon) {
+          noi.insertAdjacentHTML(
+            "beforeend",
+            `<div class="bxh-cuoi"><p>${coMayChu ? "Điểm được ghi vào file bang_xep_hang.json." : "Điểm đang lưu tạm trong trình duyệt này."}</p><button type="button" class="lien-ket" id="tai">Tải file bảng xếp hạng (JSON)</button></div>`,
+          );
           noi.querySelector("#tai").onclick = async () => {
             const a = document.createElement("a");
             a.href = URL.createObjectURL(
-              new Blob([JSON.stringify(await docBXH(maDe), null, 2)], {
+              new Blob([JSON.stringify(await docBXH(dsMa), null, 2)], {
                 type: "application/json",
               }),
             );
             a.download = "bang_xep_hang.json";
             a.click();
           };
+        }
+        return { hang: toi + 1, tong: ds.length };
       }
 
       function lamBai(de) {
-        const tong = DATA.cauHinh.thoiGianPhut * 60,
+        const m = mon,
+          cauHinh = DATA.cauHinh,
+          tong = cauHinh.thoiGianPhut * 60,
           batDau = Date.now();
         let daNop = false;
-        app.innerHTML = `<div class="clock" id="dh"><span>${esc(ten)}</span><span id="gio"></span></div><h2>${esc(mon.ten)} - ${esc(de.ten)}</h2><form id="f">
+        document.body.classList.add("dang-thi");
+        datCanhBao({
+          hinh: NET.canhBao,
+          canhBao: true,
+          tieuDe: "Thoát khi chưa nộp bài?",
+          than: "Bài đang làm sẽ mất và không được tính điểm.",
+          dongY: "Thoát",
+          huy: "Làm tiếp",
+        });
+        app.innerHTML = `<div style="${mauMon(m)}"><div class="thanh" id="dh"><div class="thanh-tren">
+  <button type="button" class="nut-icon" id="thoat" aria-label="Thoát bài làm" title="Thoát">${ve(NET.dong)}</button>
+  <div class="thanh-ten"><b>${esc(de.ten)}</b><span>${esc(m.ten)} · ${esc(ten)}</span></div>
+  <div class="gio" role="timer" aria-label="Thời gian còn lại">${ve(NET.gio)}<span id="gio"></span></div><button class="nut" form="f">Nộp bài</button></div>
+  <div class="o-cau">${de.cauHoi.map((_, i) => `<button type="button" data-cau="${i}" aria-label="Đến câu ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+  <div id="sau"></div>
+  <div class="khung-thi" id="khung"><form id="f">
   ${de.cauHoi
     .map(
-      (
-        q,
-        i,
-      ) => `<div class="card" id="c${i}"><b>Câu ${i + 1}.</b> ${esc(q.cauHoi)}${q.hinhAnh ? `<img src="${esc(q.hinhAnh)}" alt="Hình câu ${i + 1}">` : ""}
+      (q, i) =>
+        `<section class="the cau" id="c${i}"><div class="cau-so">Câu ${i + 1}<span class="kq"></span></div><p class="cau-hoi">${esc(q.cauHoi)}</p>${q.hinhAnh ? `<img src="${esc(q.hinhAnh)}" alt="Hình câu ${i + 1}">` : ""}
   ${
     q.loai === "trac_nghiem"
       ? q.luaChon
           .map((l, j) => {
             const k = "ABCD"[j];
-            return `<label class="chon"><input type="radio" name="q${i}" value="${k}"> ${k}. ${esc(l)}</label>`;
+            return `<label class="chon" data-k="${k}"><input type="radio" name="q${i}" value="${k}"><i>${k}</i><span>${esc(l)}</span></label>`;
           })
           .join("")
       : q.oTrong
           .map(
             (b, j) =>
-              `<div class="o">${esc(b.truoc)}<input type="text" name="q${i}_${j}" autocomplete="off" aria-label="Câu ${i + 1}, ô ${j + 1}">${esc(b.sau)}</div>`,
+              `<div class="o">${b.truoc ? `<span>${esc(b.truoc)}</span>` : ""}<input type="text" name="q${i}_${j}" autocomplete="off" autocapitalize="off" aria-label="Câu ${i + 1}, ô ${j + 1}">${b.sau ? `<span>${esc(b.sau)}</span>` : ""}</div>`,
           )
           .join("")
-  }
-  <div class="kq"></div></div>`,
+  }</section>`,
     )
     .join("")}
-  <p><button id="nop">✔ Nộp bài</button></p></form><div id="sau"></div>`;
-        const f = document.getElementById("f");
-        f.onsubmit = (e) => {
+  <button class="nut" id="nop" style="width:100%">Nộp bài</button></form><aside class="the cot-phu gon" id="bx" hidden></aside></div></div>`;
+        const f = document.getElementById("f"),
+          oCau = app.querySelectorAll("[data-cau]");
+        const daLam = (q, i) =>
+          q.loai === "trac_nghiem"
+            ? !!f.elements["q" + i].value
+            : q.oTrong.every((_, j) => f.elements[`q${i}_${j}`].value.trim());
+        f.oninput = () =>
+          de.cauHoi.forEach((q, i) =>
+            oCau[i].classList.toggle("xong", daLam(q, i)),
+          );
+        oCau.forEach(
+          (b) =>
+            (b.onclick = () =>
+              document
+                .getElementById("c" + b.dataset.cau)
+                .scrollIntoView({ behavior: "smooth" })),
+        );
+        document.getElementById("thoat").onclick = () => di(() => trangMon(m));
+        f.onsubmit = async (e) => {
           e.preventDefault();
-          if (confirm("Em chắc chắn muốn nộp bài?")) nop();
+          const thieu = de.cauHoi.flatMap((q, i) =>
+            daLam(q, i) ? [] : [i + 1],
+          );
+          if (
+            await hop({
+              hinh: thieu.length ? NET.canhBao : NET.dung,
+              canhBao: thieu.length > 0,
+              tieuDe: thieu.length
+                ? `Còn ${thieu.length} câu chưa làm`
+                : "Nộp bài nhé?",
+              than: thieu.length
+                ? `Em chưa làm xong câu ${thieu.join(", ")}. Nộp rồi thì không sửa được nữa.`
+                : "Em đã làm hết các câu. Nộp rồi thì không sửa được nữa.",
+              dongY: "Nộp bài",
+              huy: "Làm tiếp",
+            })
+          )
+            nop();
         };
         f.onkeydown = (e) => {
           if (e.key === "Enter" && e.target.type === "text") e.preventDefault();
-        };
-        window.onbeforeunload = (e) => {
-          e.preventDefault();
-          e.returnValue = "";
         };
         function tick() {
           const con = Math.max(
             0,
             tong - Math.floor((Date.now() - batDau) / 1000),
           );
-          document.getElementById("gio").textContent = "⏱ " + mmss(con);
+          document.getElementById("gio").textContent = mmss(con);
           document.getElementById("dh").classList.toggle("gap", con <= 60);
-          if (con === 0) nop();
+          if (con === 0) nop(true);
         }
-        async function nop() {
+        async function nop(hetGio) {
           if (daNop) return;
           daNop = true;
           clearInterval(hen);
-          window.onbeforeunload = null;
+          document.querySelector("dialog.hop")?.close(""); // hết giờ khi hộp thoại đang mở
           const giay = Math.min(tong, Math.floor((Date.now() - batDau) / 1000));
           let dung = 0;
           de.cauHoi.forEach((q, i) => {
-            let ok, dapAn;
+            const c = document.getElementById("c" + i);
+            const coLam = daLam(q, i);
+            let ok,
+              dapAn = "";
             if (q.loai === "trac_nghiem") {
               ok = f.elements["q" + i].value === q.dapAn;
-              dapAn = q.dapAn;
+              c.querySelector(`[data-k="${q.dapAn}"]`)?.classList.add("dap-an");
             } else {
               ok = q.oTrong.every((b, j) =>
                 b.dapAn
@@ -676,33 +2051,56 @@
                   .includes(chuan(f.elements[`q${i}_${j}`].value)),
               );
               dapAn = q.oTrong
-                .map((b) => `${b.truoc} ${b.dapAn[0]} ${b.sau}`)
+                .map(
+                  (b) =>
+                    `${esc(b.truoc)} <b>${esc(b.dapAn[0])}</b> ${esc(b.sau)}`,
+                )
                 .join("; ");
             }
             if (ok) dung++;
-            const c = document.getElementById("c" + i);
             c.classList.add(ok ? "dung" : "sai");
             c.querySelector(".kq").innerHTML =
-              `<p>${ok ? "✅ Đúng" : "❌ Chưa đúng. Đáp án: <b>" + esc(dapAn) + "</b>"}</p>`;
+              `<span class="cham">${ve(ok ? NET.dung : NET.dong)}${ok ? "Đúng" : coLam ? "Chưa đúng" : "Chưa làm"}</span>`;
+            if (!ok && dapAn)
+              c.insertAdjacentHTML(
+                "beforeend",
+                `<p class="dap">Đáp án: ${dapAn}</p>`,
+              );
           });
           [...f.elements].forEach((x) => (x.disabled = true));
-          const diem = dung * DATA.cauHinh.diemMoiCau;
-          document.getElementById("gio").textContent = "Đã nộp bài";
-          const sau = document.getElementById("sau");
-          sau.innerHTML = `<div class="hero"><h1>${esc(ten)}: ${diem}/${de.cauHoi.length * DATA.cauHinh.diemMoiCau} điểm</h1>
-    <div>Đúng ${dung}/${de.cauHoi.length} câu · Thời gian ${mmss(giay)}</div><small id="tt">Đang lưu điểm…</small></div><div id="bx"></div><p><button id="ve">Làm đề ${esc(mon.ten)} khác</button> <button class="phu" id="doi">Chọn môn khác</button></p>`;
-          sau.querySelector("#ve").onclick = () => {
-            trangMon(mon);
-            scrollTo(0, 0);
-          };
-          sau.querySelector("#doi").onclick = () => {
-            trangChu();
-            scrollTo(0, 0);
-          };
-          sau.scrollIntoView();
+          f.classList.add("da-nop");
+          document.getElementById("nop").remove();
+          document.getElementById("dh").remove();
+          document.body.classList.remove("dang-thi");
+
+          const diem = Math.round(dung * cauHinh.diemMoiCau * 100) / 100,
+            toiDa =
+              Math.round(de.cauHoi.length * cauHinh.diemMoiCau * 100) / 100,
+            tyLe = dung / de.cauHoi.length,
+            khen =
+              tyLe >= 0.9
+                ? "Xuất sắc"
+                : tyLe >= 0.7
+                  ? "Giỏi lắm"
+                  : tyLe >= 0.5
+                    ? "Khá tốt"
+                    : "Cố lên nhé";
+          const sau = document.getElementById("sau"),
+            khung = document.getElementById("khung"),
+            bx = document.getElementById("bx");
+          sau.innerHTML = `<section class="ket-qua"><div class="vong" style="--p:${tyLe * 100}"><div><b>${diem}</b><span>trên ${toiDa} điểm</span></div></div>
+  <div><h1>${khen}, ${esc(ten)}!</h1><div class="so-lieu"><span>Đúng <b>${dung}/${de.cauHoi.length}</b> câu</span><span>Làm trong <b>${mmss(giay)}</b></span><span id="hang" hidden></span></div>
+  <div id="tt" role="status"></div><div class="hang-nut"><button type="button" class="nut vang" id="ve">Làm đề khác</button><button type="button" class="nut mo" id="doi">Chọn môn khác</button></div></div></section>
+  ${htmlTabs(ve(NET.but) + " Xem lại bài", ve(NET.cup) + " Xếp hạng")}`;
+          khung.classList.add("hai-cot");
+          bx.hidden = false;
+          ganTabs(sau, khung);
+          sau.querySelector("#ve").onclick = () => di(() => trangMon(m));
+          sau.querySelector("#doi").onclick = () => di(trangChu);
+          scrollTo(0, 0);
           const kq = {
-            maDe: khoa(de),
-            mon: mon.ten,
+            maDe: khoa(de, m),
+            mon: m.ten,
             de: de.ten,
             ten,
             diem,
@@ -711,27 +2109,45 @@
             luot: Date.now().toString(36) + Math.random().toString(36).slice(2),
           }; // mã lượt nộp, để gửi lại không bị ghi trùng
           const tt = sau.querySelector("#tt"),
-            bx = sau.querySelector("#bx");
+            dauTt = hetGio ? "Hết giờ nên bài được nộp tự động. " : "";
+          datCanhBao({
+            hinh: NET.canhBao,
+            canhBao: true,
+            tieuDe: "Điểm chưa lưu xong",
+            than: "Nếu rời đi bây giờ, điểm của em có thể không lên bảng xếp hạng.",
+            dongY: "Vẫn rời đi",
+            huy: "Ở lại",
+          });
           (async function gui() {
-            tt.textContent = "Đang lưu điểm…";
+            tt.className = "";
+            tt.textContent = dauTt + "Đang lưu điểm…";
+            bx.innerHTML = `<div class="tai-cho">${"<i></i>".repeat(5)}</div>`;
             const noiLuu = await luu(kq);
             if (!sau.isConnected) return;
             if (noiLuu === "loi") {
+              tt.className = "loi-gui";
               tt.innerHTML =
-                '⚠ Chưa gửi được điểm. Em đừng đóng trang, kiểm tra mạng rồi bấm gửi lại nhé!<br><button class="phu">Gửi lại điểm</button>';
+                'Chưa gửi được điểm. Em đừng đóng trang, kiểm tra mạng rồi bấm gửi lại nhé!<br><button type="button" class="nut">Gửi lại điểm</button>';
               tt.querySelector("button").onclick = gui;
+              bx.innerHTML = `<div class="trong-rong">${ve(NET.cup)}Gửi được điểm rồi bảng xếp hạng sẽ hiện ở đây.</div>`;
               return;
             }
+            datCanhBao(null);
             tt.textContent =
-              noiLuu === "chung"
+              dauTt +
+              (noiLuu === "chung"
                 ? "Đã lưu vào bảng xếp hạng."
-                : "Đã lưu tạm trên máy này.";
-            hienBXH(de, bx);
+                : "Đã lưu tạm trên máy này.");
+            const x = await hienBXH(bx, m, { gon: true, kq });
+            if (x?.hang) {
+              const h = sau.querySelector("#hang");
+              h.innerHTML = `Xếp hạng <b>${x.hang}/${x.tong}</b>`;
+              h.hidden = false;
+            }
           })();
         }
         hen = setInterval(tick, 500);
         tick();
-        scrollTo(0, 0);
       }
 
       (async () => {
@@ -766,7 +2182,7 @@
           MON.forEach((m) => {
             if (!KHO[m.id])
               LOI[m.id] =
-                "Đang mở trực tiếp index.html nên trang không đọc được file đề. Hãy chạy server.py, hoặc nạp file đề bên dưới.";
+                "Đang mở trực tiếp index.html nên trang không đọc được file đề. Hãy chạy server.py, hoặc nạp file ở mục Dành cho giáo viên bên dưới.";
           });
         }
         trangChu();

@@ -1,4 +1,4 @@
-# Góc Ôn Tập Lớp 3
+# Ôn Thi HK1 (lớp 3)
 
 ## Cách chạy
 - **Xem nhanh:** mở `index.html`. Điểm chỉ lưu trong trình duyệt, bấm nút tải để lấy file JSON.
@@ -15,9 +15,11 @@ Dùng khi đưa trang lên GitHub Pages, vì ở đó không chạy được `se
 3. Bấm **Triển khai > Tùy chọn triển khai mới**. Ở biểu tượng bánh răng, chọn **Ứng dụng web**.
 4. Đặt **Thực thi bằng tên: Tôi** và **Người có quyền truy cập: Bất kỳ ai**, rồi bấm **Triển khai**.
 5. Google hỏi quyền thì chọn tài khoản của bạn và đồng ý. Nếu hiện cảnh báo ứng dụng chưa xác minh, bấm **Nâng cao** rồi chọn đi tới dự án: đây là mã của chính bạn.
-6. Chép **URL ứng dụng web** (kết thúc bằng `/exec`), dán vào giữa hai dấu nháy ở dòng `const LINK_SHEETS = '';` trong `index.html`.
+6. Chép **URL ứng dụng web** (kết thúc bằng `/exec`), dán vào giữa hai dấu nháy của `LINK_SHEETS` ở đầu phần mã trong `index.html`.
 
 Khi có điểm đầu tiên, bảng tính tự có thêm trang **Điểm**. Bạn có thể xóa hoặc sửa từng dòng, nhưng đừng đổi tên trang hay thứ tự cột. Không cần chia sẻ bảng tính cho học sinh.
+
+Bảng xếp hạng tính theo môn, gộp tất cả các đề của môn đó. Mỗi lần nộp bài là một dòng, làm bao nhiêu lần thì lên bảng bấy nhiêu lần. Điểm cao xếp trên, bằng điểm thì lần nào làm nhanh hơn xếp trên. Cột Thời gian nộp lấy từ cột Ngày nộp trong bảng tính, luôn hiện theo giờ Việt Nam. Mỗi đề hiện tối đa 1000 lượt có điểm cao nhất (số `SO_DONG_HIEN` trong `Code.gs`), bảng tính vẫn lưu đủ mọi lượt.
 
 Nếu sửa `Code.gs` về sau: **Triển khai > Quản lý các tùy chọn triển khai > Chỉnh sửa > Phiên bản mới**. Làm vậy thì link giữ nguyên.
 
@@ -36,7 +38,9 @@ Mỗi môn có một file riêng trong thư mục `de_thi`. Sửa file môn nào
 
 Sửa xong, lưu file rồi tải lại trang. Nếu file bị lỗi, trang báo ngay ở môn đó, các môn khác vẫn dùng bình thường.
 
-**Thêm môn mới:** tạo file `de_thi/<id>.json`, rồi thêm một dòng vào danh sách `MON` trong `index.html`.
+**Thêm môn mới:** tạo file `de_thi/<id>.json`, rồi thêm một dòng `{ id: "<id>", ten: "Tên môn" }` vào danh sách `MON` trong `index.html`. Màu và biểu tượng (`mau`, `nhat`, `net`) có thể bỏ trống.
+
+**Logo:** nằm trong `hinh/logo.svg`, kèm hai bản PNG dùng cho biểu tượng trên tab.
 
 ## Cấu trúc một file đề
 ```json
@@ -62,4 +66,4 @@ Sửa xong, lưu file rồi tải lại trang. Nếu file bị lỗi, trang báo
 
 Câu có nhiều ô trống phải đúng hết mới được điểm.
 
-Khi mở trực tiếp `index.html` (không chạy server.py), trình duyệt không cho đọc các file đề: chỉ môn Toán có đề mẫu sẵn, môn khác phải vào môn đó rồi bấm nạp file đề.
+Khi mở trực tiếp `index.html` (không chạy server.py), trình duyệt không cho đọc các file đề: chỉ môn Toán có đề mẫu sẵn, môn khác phải vào môn đó rồi nạp file ở mục **Dành cho giáo viên**.
